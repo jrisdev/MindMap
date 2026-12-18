@@ -274,7 +274,7 @@ function draw(){
   for(const e of EDGES){
     const a=byId[e.source], b=byId[e.target]; if(!a||!b) continue;
     const pa=worldToScreen(a.x,a.y), pb=worldToScreen(b.x,b.y);
-    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#9e9e9e' :'#474747';
+    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#9e9e9e' :'#525252';
     ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
   }

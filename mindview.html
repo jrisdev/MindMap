@@ -4,6 +4,7 @@
 <style>
 :root{--bg:#000000;--bg2:#111111;--fg:#e6e6e6;--dim:#9a9a9a;--line:#2a2a2a;--acc:#e6e6e6;--acc2:#ffffff;--warn:#cccccc}
 *{box-sizing:border-box}
+::selection{background:transparent;color:inherit}
 body{margin:0;user-select:none;-webkit-user-select:none;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 #topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:center;padding:16px 20px 12px;pointer-events:none}
 #topbar>*{pointer-events:auto}
@@ -267,7 +268,7 @@ function draw(){
   for(const e of EDGES){
     const a=byId[e.source], b=byId[e.target]; if(!a||!b) continue;
     const pa=worldToScreen(a.x,a.y), pb=worldToScreen(b.x,b.y);
-    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#8a8a8a':'#454545';
+    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#8a8a8a':'#232323';
     ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
   }
@@ -275,7 +276,7 @@ function draw(){
   for(const n of NODES){
     const p=worldToScreen(n.x,n.y); const b=nodeBox(n);
     const c=nodeColor(n);
-    ctx.fillStyle='rgba(0,0,0,0)';
+    ctx.fillStyle='#000000';
     ctx.strokeStyle=hover===n?'#e6e6e6':c;
     ctx.lineWidth=hover===n?1.5:1;
     ctx.strokeRect(p.x-b.w/2, p.y-b.h/2, b.w, b.h);

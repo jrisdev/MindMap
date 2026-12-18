@@ -23,13 +23,15 @@ button{cursor:pointer}button:hover{border-color:var(--acc)}
 #q-wrap:focus-within,#docfind-wrap:focus-within{border-color:var(--acc)}
 .q-ctl{display:flex;align-items:center;gap:1px;padding-right:3px;flex-shrink:0}
 #q,#docfind{min-width:0} /* let input shrink instead of being crushed by controls */
-#q-clear,#docfind-prev,#docfind-next{background:none;border:none;color:var(--dim);font-size:15px;cursor:pointer;padding:2px 6px;line-height:1}
+#q-clear,#docfind-prev,#docfind-next{background:none;border:none;color:var(--dim);font-size:15px;cursor:pointer;padding:2px 6px;line-height:1;display:none}
+/* arrows only visible when there are matches; stats only when there's a query */
+#docfind-wrap.has-marks #docfind-prev,#docfind-wrap.has-marks #docfind-next{display:block}
+#docfind-wrap .q-ctl:not(:empty){display:flex}
 #q-clear:hover,#docfind-prev:hover,#docfind-next:hover{color:var(--fg);border:none}
 #docfind-stats{font-size:11px;color:var(--dim);white-space:nowrap}
 #docfind-stats.none{color:var(--warn)}
 /* "no matches" and the arrows never coexist; arrows only when there are hits */
 #docfind-wrap.has-marks #docfind-stats.none{display:none}
-#docfind-wrap.no-marks #docfind-prev,#docfind-wrap.no-marks #docfind-next{display:none}
 .wrap{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 53px)}
 nav{border-right:1px solid var(--line);padding:14px 10px;background:var(--bg2)}
 nav b{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.9px;margin:12px 8px 6px}
@@ -94,7 +96,7 @@ article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(
   <header>
     <a href="#" id="brand" onclick="return goBack(event)" title="back to graph">MINDVIEW</a>
     <span id="grow"></span>
-    <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><span class="q-ctl"><button id="q-clear" title="clear search">×</button></span></span>
+    <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><span class="q-ctl"><button id="q-clear" title="clear search" style="display:none">×</button></span></span>
     <span id="docfind-wrap"><input id="docfind" placeholder="search within this document…" autocomplete="off"><span class="q-ctl"><span id="docfind-stats"></span><button id="docfind-prev" title="previous match">↑</button><button id="docfind-next" title="next match">↓</button></span></span>
   </header>
 </div>

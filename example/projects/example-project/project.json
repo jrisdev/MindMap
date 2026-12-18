@@ -1,0 +1,19 @@
+{
+  "id": "example-project",
+  "title": "Example Project — a demonstration manifest",
+  "status": "active",
+  "opened": "2026-12-18",
+  "owner": "human-assistant collaboration",
+  "summary": "A sample project manifest so the graph has a project node to render. Replace or extend with your own projects.",
+  "design": {
+    "data_flow": "project.json manifests are read by the dashboard and rendered as project cards.",
+    "no_tracking": "No analytics, no CDN, no network calls except reading local files."
+  },
+  "next": [
+    "Wire this manifest into a real workflow.",
+    "Add an activity timeline built from dated headings."
+  ],
+  "log": [
+    { "date": "2026-12-18", "note": "Example manifest created for the demo vault." }
+  ]
+}

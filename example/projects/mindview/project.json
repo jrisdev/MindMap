@@ -1,0 +1,29 @@
+{
+  "id": "mindview",
+  "title": "MindView — a GUI for the shared mind",
+  "status": "active",
+  "opened": "2026-12-18",
+  "owner": "human-assistant collaboration",
+  "summary": "Single-file HTML dashboard that reads a markdown knowledge vault and renders it as an interactive 2D graph. No build step, no dependencies, works offline from file://.",
+  "design": {
+    "data_flow": "mindview.html reads an embedded snapshot baked in by the sync script, or fetches sibling files in live mode.",
+    "render": "Hand-rolled markdown renderer and a canvas force-graph. No external libraries.",
+    "no_tracking": "No analytics, no CDN, no network calls except reading local files."
+  },
+  "next": [
+    "Add an activity timeline built from dated headings in memories.md.",
+    "Option: a tiny local server script so fetch() works and the page auto-refreshes."
+  ],
+  "log": [
+    { "date": "2026-12-18", "note": "Project opened. Built mindview.html + vault_sync.py." },
+    { "date": "2026-12-18", "note": "Repository made public. Code moved to projects/mindview/." },
+    { "date": "2026-12-18", "note": "Fuzzy search + clear button added." },
+    { "date": "2026-12-18", "note": "Reworked into an Obsidian-style 2D spatial graph." }
+  ],
+  "repo": {
+    "github": "jrisdev/mindView",
+    "visibility": "public",
+    "url": "https://github.com/jrisdev/mindView",
+    "location": "shared-mind/projects/mindview"
+  }
+}

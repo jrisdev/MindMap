@@ -1,0 +1,6 @@
+{
+  "projects": [
+    { "id": "example-project", "title": "Example Project", "status": "active" },
+    { "id": "mindview", "title": "MindView — a GUI for the shared mind", "status": "active" }
+  ]
+}

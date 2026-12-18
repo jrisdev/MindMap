@@ -1,20 +1,20 @@
 # MindView
 
-Personal knowledge visualization and exploration tool.
+A zero-dependency, single-file dashboard for exploring a personal knowledge vault.
 
 ## Overview
 
-MindView helps you see the shape of what you know. Built as part of the shared-mind ecosystem.
+MindView turns a folder of plain markdown files into a browsable GUI:
+per-file navigation, a built-in markdown renderer, fuzzy full-text search with
+instant results, and a project view driven by JSON manifests. One HTML file,
+no build step, no dependencies — works offline from `file://` via an embedded
+snapshot, or live via `fetch()` against a local server.
 
 ## Structure
 
-- `src/` — Source code
-- `docs/` — Documentation and design notes
+- `mindview.html` — the entire application (UI, markdown renderer, search)
+- `vault_sync.py` — rebuilds the embedded snapshot and serves the vault live
 
 ## Status
 
-Early development.
-
----
-
-Part of Jonathan's personal knowledge infrastructure.
+Actively developed. Part of the shared-mind knowledge infrastructure.

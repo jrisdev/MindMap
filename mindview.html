@@ -182,13 +182,8 @@ function nodeColor(n){
   const c=CAT[n.kind];
   return c?c.color:'#9a9a9a';                 // docs — grey
 }
-// nodes are boxes sized to their label
-function nodeBox(n){
-  const fs=11*Math.max(scale,0.8);
-  ctx.font=fs+'px ui-sans-serif,system-ui,sans-serif';
-  const tw=ctx.measureText(n.label).width;
-  return { w:tw+20, h:26, fs };
-}
+// nodes are diamonds sized by connectivity
+function nodeRadius(n){ return 5 + Math.min(n.deg*1.5, 6); }
 
 // ---------- physics (tiny force layout) ----------
 function tick(){
@@ -272,19 +267,20 @@ function draw(){
     ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
   }
-  // nodes — transparent boxes, thin border in the category color, label inside
+  // nodes — diamonds, no border, solid fill in the category color
   for(const n of NODES){
-    const p=worldToScreen(n.x,n.y); const b=nodeBox(n);
-    const c=nodeColor(n);
-    ctx.fillStyle='rgba(0,0,0,0.35)';
-    ctx.strokeStyle=hover===n?'#e6e6e6':c;
-    ctx.lineWidth=hover===n?1.5:1;
-    ctx.fillRect(p.x-b.w/2, p.y-b.h/2, b.w, b.h);
-    ctx.strokeRect(p.x-b.w/2, p.y-b.h/2, b.w, b.h);
-    ctx.font=b.fs+'px ui-sans-serif,system-ui,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle=hover===n?'#ffffff':'#e0e0e0';
-    ctx.fillText(n.label, p.x, p.y+1);
+    const p=worldToScreen(n.x,n.y); const r=nodeRadius(n)*scale;
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(Math.PI/4);
+    ctx.beginPath(); ctx.rect(-r,-r,r*2,r*2);
+    ctx.fillStyle=nodeColor(n);
+    ctx.fill();
+    ctx.restore();
+    // label floats below the diamond
+    ctx.font=(hover===n?'600 ':'')+(11*Math.max(scale,0.8))+'px ui-sans-serif,system-ui,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='top';
+    ctx.fillStyle=hover===n?'#e6e6e6':'#9a9a9a';
+    ctx.fillText(n.label, p.x, p.y+r+4);
   }
 }
 function loop(){ tick(); draw(); requestAnimationFrame(loop); }
@@ -293,8 +289,8 @@ function loop(){ tick(); draw(); requestAnimationFrame(loop); }
 function pick(sx,sy){
   const w=screenToWorld(sx,sy);
   for(let i=NODES.length-1;i>=0;i--){
-    const n=NODES[i]; const b=nodeBox(n);
-    if(Math.abs(w.x-n.x)<=b.w/2+6 && Math.abs(w.y-n.y)<=b.h/2+6) return n;
+    const n=NODES[i]; const dx=n.x-w.x, dy=n.y-w.y;
+    if(dx*dx+dy*dy < Math.pow(nodeRadius(n)+6,2)) return n;
   }
   return null;
 }

@@ -178,15 +178,49 @@ function resize(){
 }
 function worldToScreen(x,y){ return {x:(x+panned.x)*scale+W/2, y:(y+panned.y)*scale+H/2}; }
 function screenToWorld(x,y){ return {x:(x-W/2)/scale-panned.x, y:(y-H/2)/scale-panned.y}; }
+// ---------- nebula background ----------
+let nebulaCache=null;
+function drawNebula(){
+  if(!nebulaCache||nebulaCache.width!==W||nebulaCache.height!==H){
+    const c=document.createElement('canvas'); c.width=W; c.height=H;
+    const x=c.getContext('2d');
+    // deep space gradient base
+    const g=x.createRadialGradient(W*0.5,H*0.5,0,W*0.5,H*0.5,Math.max(W,H)*0.7);
+    g.addColorStop(0,'#1a1028'); g.addColorStop(0.4,'#110d1e'); g.addColorStop(1,'#0e1013');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    // scatter soft nebula blobs (deterministic positions based on canvas size)
+    const blobs=[
+      {rx:0.22,ry:0.28,r:0.18,c:'rgba(90,50,140,0.07)'},
+      {rx:0.75,ry:0.22,r:0.22,c:'rgba(60,40,120,0.06)'},
+      {rx:0.5,ry:0.7,r:0.25,c:'rgba(80,45,130,0.05)'},
+      {rx:0.15,ry:0.75,r:0.15,c:'rgba(100,60,150,0.04)'},
+      {rx:0.82,ry:0.68,r:0.19,c:'rgba(70,50,130,0.05)'},
+      {rx:0.45,ry:0.35,r:0.30,c:'rgba(50,30,100,0.04)'},
+      {rx:0.65,ry:0.5,r:0.14,c:'rgba(110,70,160,0.04)'},
+    ];
+    for(const b of blobs){
+      const bx=b.rx*W, by=b.ry*H, br=b.r*Math.min(W,H);
+      const rg=x.createRadialGradient(bx,by,0,bx,by,br);
+      rg.addColorStop(0,b.c); rg.addColorStop(1,'transparent');
+      x.fillStyle=rg; x.beginPath(); x.arc(bx,by,br,0,Math.PI*2); x.fill();
+    }
+    // tiny stars
+    x.fillStyle='rgba(200,190,230,0.35)';
+    const seed=W*7919+H*104729;
+    for(let i=0;i<60;i++){
+      const sx=((seed*(i+1)*13)%W), sy=((seed*(i+1)*29)%H);
+      const sr=0.5+((seed*(i+1)*7)%3)*0.4;
+      x.beginPath(); x.arc(sx,sy,sr,0,Math.PI*2); x.fill();
+    }
+    nebulaCache=c;
+  }
+  ctx.drawImage(nebulaCache,0,0);
+}
 function draw(){
   ctx.clearRect(0,0,W,H);
-  // background
+  // background — nebula clouds
   ctx.fillStyle='#0e1013'; ctx.fillRect(0,0,W,H);
-  // subtle grid
-  ctx.strokeStyle='#1a1f29'; ctx.lineWidth=1;
-  const g=40*scale;
-  for(let x=(panned.x*scale+W/2)%g; x<W; x+=g){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
-  for(let y=(panned.y*scale+H/2)%g; y<H; y+=g){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+  drawNebula();
   // edges
   const byId={}; NODES.forEach(n=>byId[n.id]=n);
   for(const e of EDGES){

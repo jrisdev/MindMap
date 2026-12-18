@@ -14,7 +14,7 @@ the model's context window.
 - `projects/` — one folder per project, each with a `project.json` manifest.
 
 ## Key projects
-- [[mindview]] — zero-dependency dashboard that renders this vault as an
+- [[mindmap]] — zero-dependency dashboard that renders this vault as an
   interactive graph. Single HTML file, works offline from `file://`.
 - [[fateful]] — personal operating system built on triangles symbolizing
   hierarchy, growth, and transformation. Evolved from a tarot app through
@@ -28,7 +28,7 @@ the model's context window.
    so continuity survives across conversations.
 3. Point Obsidian at this folder and it just works. Markdown is markdown.
 4. Wikilinks (`[[target]]`) connect documents naturally. The graph view in
-   [[mindview]] visualizes these connections.
+   [[mindmap]] visualizes these connections.
 
 ## Ground rules
 - The AI only writes here what is actually true or actually stated.

@@ -1,12 +1,12 @@
 {
-  "id": "mindview",
-  "title": "MindView — a GUI for the shared mind",
+  "id": "mindmap",
+  "title": "MindMap — a GUI for the shared mind",
   "status": "active",
   "opened": "2026-12-18",
   "owner": "human-assistant collaboration",
   "summary": "Single-file HTML dashboard that reads a markdown knowledge vault (profile/memories/ideas/projects) and renders it. No build step, no dependencies, works offline from file://.",
   "design": {
-    "data_flow": "mindview.html fetches sibling markdown files in live mode, or reads an embedded snapshot baked in by the sync script. Re-running `vault_sync.py` refreshes it.",
+    "data_flow": "mindmap.html fetches sibling markdown files in live mode, or reads an embedded snapshot baked in by the sync script. Re-running `vault_sync.py` refreshes it.",
     "fallback": "file:// blocks fetch() in Chrome/Edge. The page therefore falls back to an embedded snapshot written by the sync script, and shows which source is live.",
     "render": "Minimal hand-rolled markdown renderer (headings, lists, bold, inline code, links). No marked.js — keeps it a few KB and dependency-free.",
     "no_tracking": "No analytics, no CDN, no network calls except reading local files."
@@ -18,7 +18,7 @@
   "log": [
     {
       "date": "2026-12-18",
-      "note": "Project opened. Built mindview.html + vault_sync.py."
+      "note": "Project opened. Built mindmap.html + vault_sync.py."
     },
     {
       "date": "2026-12-18",
@@ -38,9 +38,9 @@
     }
   ],
   "repo": {
-    "github": "jrisdev/mindView",
+    "github": "jrisdev/mindMap",
     "visibility": "public",
-    "url": "https://github.com/jrisdev/mindView",
-    "location": "shared-mind/projects/mindview"
+    "url": "https://github.com/jrisdev/mindMap",
+    "location": "shared-mind/projects/mindmap"
   }
 }

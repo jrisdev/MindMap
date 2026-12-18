@@ -21,12 +21,12 @@ show, don't tell.
 
 ## Tooling
 Keeps everything local. Plain files over databases. Markdown over anything
-proprietary. The [[mindview]] dashboard exists because of this preference:
+proprietary. The [[mindmap]] dashboard exists because of this preference:
 zero dependencies, single HTML file, works from `file://`. The shared vault
 itself (see [[shared-mind-index]]) is the deep memory layer.
 
 ## Current focus
-- Iterating on [[mindview]] — making the graph view more useful
+- Iterating on [[mindmap]] — making the graph view more useful
 - Exploring local LLM quantization (see [[ideas]])
 - Building a daily log habit inside the vault
 

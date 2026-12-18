@@ -1,16 +1,16 @@
-// build_snap.js — bun build tool: bakes the data vault into mindview.html
+// build_snap.js — bun build tool: bakes the data vault into mindmap.html
 //
 // Usage:
 //   bun build_snap.js            rebuild the embedded <script id="snap"> snapshot
 //   bun build_snap.js --serve   build, then serve the repo so live fetch() works
 //
 // The snapshot embeds every .md/.json file under data/ plus a graph (nodes +
-// wikilink edges) so mindview.html still works from file:// with no server.
+// wikilink edges) so mindmap.html still works from file:// with no server.
 
 import { $ } from "bun";
 
 const VAULT = "data";
-const HTML = "mindview.html";
+const HTML = "mindmap.html";
 const SNAP_ID = '<script id="snap" type="application/json">';
 
 async function listFiles(dir) {
@@ -119,6 +119,6 @@ if (import.meta.main) {
         return new Response("not found", { status: 404 });
       },
     });
-    console.log("live mode: http://localhost:8037/mindview.html");
+    console.log("live mode: http://localhost:8037/mindmap.html");
   }
 }

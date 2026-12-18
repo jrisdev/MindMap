@@ -9,9 +9,9 @@
 - **Ground rule established.** Never modify a repository that isn't the one
   being worked on. Existing repos are read-only unless explicitly targeted.
   This applies to every project referenced in [[profile]].
-- **MindView opened.** A single-file dashboard that renders the vault as a
+- **MindMap opened.** A single-file dashboard that renders the vault as a
   graph. Zero dependencies, works offline from `file://`. See the
-  [[mindview]] project folder for source and docs.
+  [[mindmap]] project folder for source and docs.
 
 ## 2026-12-17
 - **Fateful evolution completed.** The [[fateful]] project moved from a
@@ -21,7 +21,7 @@
   deliberate iteration: build, learn, remove what doesn't serve.
 - **Quantization experiments paused.** The [[ideas]] entry about comparing
   quantization formats is still open but deprioritized in favor of
-  shipping [[mindview]] improvements first.
+  shipping [[mindmap]] improvements first.
 
 ## 2026-12-15
 - **Working style crystallized.** After reviewing past projects, the
@@ -34,7 +34,7 @@
 
 ## 2026-12-10
 - **First project repo created.** Initial scaffold for what would become
-  [[mindview]]. Started as a simple file browser, then added the graph
+  [[mindmap]]. Started as a simple file browser, then added the graph
   view as the core differentiator.
 - **Obsidian compatibility confirmed.** Any vault structured with plain
   markdown and wikilinks works in Obsidian without plugins. This is a

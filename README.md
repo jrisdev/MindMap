@@ -1,7 +1,7 @@
-# MindView
+# MindMap
 
 **A knowledge vault you can *see*.** One HTML file. Zero dependencies. Zero build step.
-MindView renders any folder of plain markdown as a living force-directed graph,
+MindMap renders any folder of plain markdown as a living force-directed graph,
 with a hand-written markdown renderer, instant ranked search, and an
 Obsidian-compatible `[[wikilink]]` resolver — all in pure HTML/CSS/JS.
 
@@ -26,17 +26,17 @@ Obsidian-compatible `[[wikilink]]` resolver — all in pure HTML/CSS/JS.
 
 ## Why it's built this way
 
-- **Everything is one file.** `mindview.html` contains the UI, the physics, the markdown parser, and the search engine. Double-click it and it runs — from `file://`, offline, forever. No server, no node_modules, no framework.
+- **Everything is one file.** `mindmap.html` contains the UI, the physics, the markdown parser, and the search engine. Double-click it and it runs — from `file://`, offline, forever. No server, no node_modules, no framework.
 - **Data is baked, not fetched.** A small Bun script (`build_snap.js`) walks the vault, extracts wikilink edges, and embeds the snapshot into the HTML as JSON. The page needs no `fetch()` at all. Prefer live mode? `bun build_snap.js --serve` spins up a dev server so edits appear without a rebuild.
-- **The vault is yours.** Plain markdown, Obsidian-compatible, owned by you. MindView is a lens on your files — delete it and nothing in the vault breaks.
+- **The vault is yours.** Plain markdown, Obsidian-compatible, owned by you. MindMap is a lens on your files — delete it and nothing in the vault breaks.
 
 ## Try it
 
-Download the repo, open `mindview.html` in any browser. That's the install process. The sample vault renders instantly; point it at your own folder with `bun build_snap.js` when you're ready.
+Download the repo, open `mindmap.html` in any browser. That's the install process. The sample vault renders instantly; point it at your own folder with `bun build_snap.js` when you're ready.
 
 ## Structure
 
-- `mindview.html` — the entire application (graph physics, markdown renderer, search, reader)
+- `mindmap.html` — the entire application (graph physics, markdown renderer, search, reader)
 - `build_snap.js` — Bun build tool: bakes the vault snapshot into the HTML; `--serve` for live dev mode
 - `data/` — sample vault (ships so you can open the file and see it work immediately)
 

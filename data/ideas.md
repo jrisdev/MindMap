@@ -9,7 +9,7 @@
 - **Why:** The [[profile]] notes a preference for measurable signals over vibes.
   This experiment gives concrete before/after data instead of opinion.
 - **Status:** Paused per [[memories]] 2026-12-17 — deprioritized behind
-  [[mindview]] improvements, but still open.
+  [[mindmap]] improvements, but still open.
 
 ### Refusal behavior probe
 - [ ] Build a 50-prompt set that measures when the model says no
@@ -20,7 +20,7 @@
 
 ### Local dev server for live reload
 - [ ] A tiny HTTP server so `fetch()` works and the page auto-refreshes
-- **Why:** [[mindview]] currently runs from `file://` which blocks fetch().
+- **Why:** [[mindmap]] currently runs from `file://` which blocks fetch().
   A minimal server unlocks live editing without adding dependencies to the
   shipped artifact.
 - **Status:** Explored briefly 2026-12-18. Deferred — the single-file
@@ -36,8 +36,8 @@
   - Export to printable artifact for offline use
 - See [[memories]] 2026-12-17 for the full evolution history.
 
-### MindView mobile view
-- [[mindview]] graph view works on desktop but breaks on narrow viewports.
+### MindMap mobile view
+- [[mindmap]] graph view works on desktop but breaks on narrow viewports.
   Need a simplified mobile layout: list view instead of graph, tap-to-expand
   nodes, swipe navigation between docs.
 - Tied to the [[shared-mind-index]] structure — the vault should be

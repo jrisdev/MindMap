@@ -352,13 +352,24 @@ function setHeaderMode(mode){
   document.getElementById('q-wrap').style.display      = mode==='doc' ? 'none'  : 'flex';
   document.getElementById('docfind-wrap').style.display = mode==='doc' ? 'flex'  : 'none';
 }
-// The brand doubles as the back button while reading.
+// The brand doubles as the back button while reading or searching.
 function goBack(ev){
   if(ev) ev.preventDefault();
+  // If reading a doc, go back to graph
   if(document.getElementById('stage').classList.contains('reading')){
     dfInput.value=''; DF.q='';
     backToGraph();
+    return false;
   }
+  // If showing search results, clear search and go back to graph
+  if(document.getElementById('search-results').classList.contains('active')){
+    const qi=document.getElementById('q'); if(qi) qi.value='';
+    const qc=document.getElementById('q-clear'); if(qc) qc.style.display='none';
+    Q='';
+    backToGraph();
+    return false;
+  }
+  return false;
 }
 document.getElementById('back').onclick=backToGraph;
 

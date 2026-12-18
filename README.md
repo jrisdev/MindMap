@@ -2,11 +2,11 @@
 
 A zero-dependency, single-file dashboard for exploring a personal knowledge vault.
 
-![Graph View](docs/01_graph_view.png)
+![Graph View](screenshots/01_graph_view.png)
 
 &nbsp;
 
-![Search Results](docs/02_search_results.png)
+![Search Results](screenshots/02_search_results.png)
 
 ## Overview
 

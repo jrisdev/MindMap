@@ -19,8 +19,7 @@ snapshot, or live via `fetch()` against a local server.
 ## Structure
 
 - `mindview.html` — the entire application (UI, markdown renderer, search)
-- `vault_sync.py` — rebuilds the embedded snapshot and serves the vault live
-- `build_snap.py` — generates the embedded snapshot for the data vault
+- `build_snap.js` — bun build tool that generates the embedded snapshot; `bun build_snap.js --serve` runs the vault live
 
 ## Data
 

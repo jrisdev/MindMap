@@ -5,7 +5,9 @@
 :root{--bg:#0e1013;--bg2:#151922;--fg:#e6e8ec;--dim:#9aa3b2;--line:#242a35;--acc:#7dd3a8;--acc2:#e6b566;--warn:#e6836a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:12px;align-items:center;padding:16px 20px;background:transparent;border-bottom:none}
+#topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:center;padding:16px 20px;background:linear-gradient(rgba(14,16,19,0.92) 60%,transparent);pointer-events:none}
+#topbar>*{pointer-events:auto}
+header{display:flex;gap:12px;align-items:center;width:100%}
 #brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk',system-ui,sans-serif;color:#fff;text-decoration:none;letter-spacing:2px;text-shadow:0 0 16px rgba(140,100,255,0.5),0 0 32px rgba(100,60,200,0.2)}
 #brand:hover{text-shadow:0 0 20px rgba(160,120,255,0.7),0 0 40px rgba(120,80,220,0.3)}
 #grow{flex:1}
@@ -58,7 +60,7 @@ mark{background:#3a3410;color:#ffe9a8;border-radius:3px}
 #graph{display:block;width:100%;height:100%;cursor:grab}
 #stage.reading #graph{display:none}
 body.reading header{display:none}
-#search-results{display:none;position:absolute;inset:0;overflow:auto;padding:24px;background:var(--bg)}
+#search-results{display:none;position:absolute;inset:0;overflow:auto;padding:84px 24px 24px;background:var(--bg)}
 #search-results.active{display:block}
 .result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:8px}
 .result-card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:border-color .15s,transform .1s}
@@ -81,11 +83,13 @@ article mark.hit{background:#3a3410;color:#ffe9a8;border-radius:2px;padding:0 2p
 article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(230,181,102,.35)}
 #wikilink, a.wikilink{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--acc)}
 </style></head><body>
-<header>
-  <a href="#" id="brand" onclick="return false">MINDVIEW</a>
-  <span id="grow"></span>
-  <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><button id="q-clear" title="clear search">×</button></span>
-</header>
+<div id="topbar">
+  <header>
+    <a href="#" id="brand" onclick="return false">MINDVIEW</a>
+    <span id="grow"></span>
+    <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><button id="q-clear" title="clear search">×</button></span>
+  </header>
+</div>
 <div id="stage">
   <canvas id="graph"></canvas>
   <div id="search-results"></div>
@@ -297,6 +301,7 @@ canvas.addEventListener('click',e=>{
 function openNode(n){
   CUR=n.id;
   document.getElementById('stage').classList.add('reading');document.body.classList.add('reading');
+  document.getElementById('topbar').style.display='none';
   document.getElementById('reader').hidden=false;
   document.getElementById('search-results').classList.remove('active');
   let body;
@@ -326,6 +331,7 @@ function openNode(n){
 }
 function backToGraph(){
   document.getElementById('stage').classList.remove('reading');document.body.classList.remove('reading');
+  document.getElementById('topbar').style.display='flex';
   document.getElementById('reader').hidden=true;
   document.getElementById('search-results').classList.remove('active');
   document.getElementById('search-results').innerHTML='';
@@ -438,6 +444,7 @@ qInput.oninput=e=>{
   if(!Q){ sr.classList.remove('active'); sr.innerHTML=''; backToGraph(); return; }
   document.getElementById('reader').hidden=true;
   document.getElementById('stage').classList.remove('reading');document.body.classList.remove('reading');
+  document.getElementById('topbar').style.display='flex';
   sr.classList.add('active');
   const qLower=Q.toLowerCase(); const results=[];
   for(const [fname,content] of Object.entries(FILES)){

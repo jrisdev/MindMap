@@ -72,7 +72,7 @@ mark{background:#3a3410;color:#ffe9a8;border-radius:0}
 .result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
 .result-card{background:var(--bg2);border:1px solid var(--line);border-radius:0;padding:16px;cursor:pointer;transition:border-color .15s,transform .1s}
 .result-card:hover{border-color:var(--acc);transform:translateY(-2px)}
-.result-card .file-badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);background:#12241c;border:1px solid #1a3a2a;padding:2px 8px;border-radius:0;margin-bottom:8px}
+.result-card .file-badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);background:#12241c;border:1px solid #1a3a2a;padding:2px 8px;border-radius:0;margin-bottom:8px;margin-right:8px;vertical-align:middle}
 .result-card .snippet{font-size:13px;color:#d3d8e0;line-height:1.5;max-height:120px;overflow:hidden}
 .result-card mark{background:#3a3410;color:#ffe9a8;border-radius:0;padding:0 2px}
 .result-card .match-info{font-size:11px;color:var(--dim);margin-top:8px}
@@ -87,7 +87,7 @@ mark{background:#3a3410;color:#ffe9a8;border-radius:0}
 .result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:8px}
 .result-card{background:var(--bg2);border:1px solid var(--line);border-radius:0;padding:16px;cursor:pointer;transition:border-color .15s,transform .1s}
 .result-card:hover{border-color:var(--acc);transform:translateY(-2px)}
-.result-card .file-badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);background:#12241c;border:1px solid #1a3a2a;padding:2px 8px;border-radius:0;margin-bottom:8px}
+.result-card .file-badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);background:#12241c;border:1px solid #1a3a2a;padding:2px 8px;border-radius:0;margin-bottom:8px;margin-right:8px;vertical-align:middle}
 .result-card .snippet{font-size:13px;color:#d3d8e0;line-height:1.5;max-height:120px;overflow:hidden}
 .result-card mark{background:#3a3410;color:#ffe9a8;border-radius:0;padding:0 2px}
 .result-card .match-info{font-size:11px;color:var(--dim);margin-top:8px}
@@ -104,8 +104,8 @@ article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(
   <header>
     <a href="#" id="brand" onclick="return goBack(event)" title="back to graph">MINDVIEW</a>
     <span id="grow"></span>
-    <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><span class="q-ctl"><button id="q-clear" title="clear search" style="display:none">×</button></span></span>
-    <span id="docfind-wrap"><input id="docfind" placeholder="search within this document…" autocomplete="off"><span class="q-ctl"><span id="docfind-stats"></span><button id="docfind-prev" title="previous match">↑</button><button id="docfind-next" title="next match">↓</button></span></span>
+    <span id="q-wrap"><input id="q" placeholder="search" autocomplete="off"><span class="q-ctl"><button id="q-clear" title="clear search" style="display:none">×</button></span></span>
+    <span id="docfind-wrap"><input id="docfind" placeholder="search" autocomplete="off"><span class="q-ctl"><span id="docfind-stats"></span><button id="docfind-prev" title="previous match">↑</button><button id="docfind-next" title="next match">↓</button></span></span>
   </header>
 </div>
 <div id="stage">

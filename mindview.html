@@ -168,7 +168,7 @@ function nodeColor(n){
   if(n.kind==='index') return '#8a8a8a';
   return '#b4b4b4';
 }
-function nodeRadius(n){ return 8 + Math.min(n.deg,6)*2.5; }
+function nodeRadius(n){ return 6 + Math.min(n.deg,6)*1.8; }
 
 // ---------- physics (tiny force layout) ----------
 function tick(){
@@ -242,32 +242,29 @@ function drawNebula(){
 }
 function draw(){
   ctx.clearRect(0,0,W,H);
-  // background — nebula clouds
   ctx.fillStyle='#000000'; ctx.fillRect(0,0,W,H);
-  drawNebula();
   // edges
   const byId={}; NODES.forEach(n=>byId[n.id]=n);
   for(const e of EDGES){
     const a=byId[e.source], b=byId[e.target]; if(!a||!b) continue;
     const pa=worldToScreen(a.x,a.y), pb=worldToScreen(b.x,b.y);
-    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#6a6a6a':'#2a2a2a';
-    ctx.lineWidth=(hover&&(hover===a||hover===b))?1.6:1;
+    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#b4b4b4':'#8a8a8a';
+    ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
   }
-  // nodes
+  // nodes — diamonds, no border
   for(const n of NODES){
     const p=worldToScreen(n.x,n.y); const r=nodeRadius(n)*scale;
-    const isHover=hover===n; const isCur=CUR===n.id;
-    ctx.beginPath();ctx.rect(p.x-r,p.y-r,r*2,r*2);
-    ctx.fillStyle=isCur?'#3a3a3a':nodeColor(n);
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(Math.PI/4);
+    ctx.beginPath(); ctx.rect(-r,-r,r*2,r*2);
+    ctx.fillStyle=nodeColor(n);
     ctx.fill();
-    ctx.lineWidth=isHover||isCur?2:1;
-    ctx.strokeStyle=isCur?'#e6e6e6':(isHover?'#ffffff':'#000000');
-    ctx.stroke();
+    ctx.restore();
     // label
-    ctx.font=(isHover||isCur?'600 ':'')+(11*Math.max(scale,0.8))+'px ui-sans-serif,system-ui,sans-serif';
+    ctx.font=(hover===n?'600 ':'')+(11*Math.max(scale,0.8))+'px ui-sans-serif,system-ui,sans-serif';
     ctx.textAlign='center'; ctx.textBaseline='top';
-    ctx.fillStyle=isHover||isCur?'#e6e6e6':'#9a9a9a';
+    ctx.fillStyle=hover===n?'#e6e6e6':'#9a9a9a';
     ctx.fillText(n.label, p.x, p.y+r+4);
   }
 }
@@ -282,8 +279,10 @@ function pick(sx,sy){
   }
   return null;
 }
+let pressDown=null, panStart=null, movedFlag=false;
 canvas.addEventListener('mousemove',e=>{
   const r=canvas.getBoundingClientRect(); const sx=e.clientX-r.left, sy=e.clientY-r.top;
+  if(drag||panStart){ movedFlag=true; }
   if(drag){ const w=screenToWorld(sx,sy); drag.x=w.x; drag.y=w.y; drag.vx=0; drag.vy=0; return; }
   hover=pick(sx,sy);
   canvas.style.cursor=hover?'pointer':'grab';
@@ -291,13 +290,16 @@ canvas.addEventListener('mousemove',e=>{
 canvas.addEventListener('mousedown',e=>{
   const r=canvas.getBoundingClientRect(); const sx=e.clientX-r.left, sy=e.clientY-r.top;
   const n=pick(sx,sy);
+  pressDown={x:e.clientX,y:e.clientY};
   if(n){ drag=n; canvas.style.cursor='grabbing'; }
   else { panStart={x:e.clientX,y:e.clientY,px:panned.x,py:panned.y}; }
 });
-window.addEventListener('mouseup',()=>{ if(drag){ drag=null; canvas.style.cursor='grab'; } panStart=null; });
-let panStart=null, movedFlag=false;
-window.addEventListener('mousemove',e=>{
-  if(panStart){ const dx=e.clientX-panStart.x, dy=e.clientY-panStart.y; if(Math.abs(dx)+Math.abs(dy)>3) movedFlag=true; panned.x=panStart.px+dx/scale; panned.y=panStart.py+dy/scale; }
+window.addEventListener('mouseup',e=>{
+  if((drag||panStart)&&pressDown){
+    const dx=e.clientX-pressDown.x, dy=e.clientY-pressDown.y;
+    if(dx*dx+dy*dy>9) movedFlag=true;
+  }
+  if(drag){ drag=null; canvas.style.cursor='grab'; } panStart=null; pressDown=null;
 });
 canvas.addEventListener('wheel',e=>{
   e.preventDefault();

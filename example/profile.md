@@ -9,4 +9,4 @@
 - **Note:** This is example data shipped with the repository — swap in your own
   vault to see the graph render your own knowledge.
 
-See also: [[memories.md]], [[ideas.md]]
+

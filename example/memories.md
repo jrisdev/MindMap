@@ -10,4 +10,4 @@
 - **MindView opened.** A single-file dashboard that renders the vault as a
   graph. Zero dependencies, works offline from `file://`.
 
-See also: [[profile.md]]
+

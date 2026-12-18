@@ -72,6 +72,14 @@ body.reading header{display:none}
 #reader{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:24px 26px}
 #reader[hidden]{display:none}
 #back{margin-bottom:18px}
+/* in-document search */
+#docfind-wrap{display:flex;align-items:center;gap:8px;margin:0 0 14px;max-width:520px}
+#docfind{flex:1;padding-right:8px}
+#docfind-stats{font-size:12px;color:var(--dim);white-space:nowrap;min-width:60px;text-align:right}
+#docfind-wrap button{padding:4px 9px;line-height:1}
+#docfind-stats .none{color:var(--warn)}
+article mark.hit{background:#3a3410;color:#ffe9a8;border-radius:2px;padding:0 2px}
+article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(230,181,102,.35)}
 #wikilink, a.wikilink{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--acc)}
 </style></head><body>
 <header>
@@ -89,6 +97,12 @@ body.reading header{display:none}
   <div id="search-results"></div>
   <div id="reader" hidden>
     <button id="back">← back to graph</button>
+    <div id="docfind-wrap" hidden>
+      <input id="docfind" placeholder="search within this document…" autocomplete="off">
+      <span id="docfind-stats"></span>
+      <button id="docfind-prev" title="previous match">↑</button>
+      <button id="docfind-next" title="next match">↓</button>
+    </div>
     <div id="reader-body"></div>
   </div>
 </div>
@@ -305,6 +319,9 @@ function openNode(n){
     body='<article>'+md(FILES[n.id]||'(empty)')+'</article>';
   }
   const rb=document.getElementById('reader-body'); rb.innerHTML=body;
+  document.getElementById('docfind-wrap').hidden=false;
+  DF.q=''; DF.cur=-1; document.getElementById('docfind').value='';
+  updateDocFind();
   // wikilink click -> open that node
   rb.querySelectorAll('a.wikilink').forEach(a=>a.onclick=ev=>{
     ev.preventDefault();
@@ -320,6 +337,79 @@ function backToGraph(){
   document.getElementById('search-results').innerHTML='';
 }
 document.getElementById('back').onclick=backToGraph;
+
+// ---------- in-document search ----------
+// Highlights every occurrence inside the open document. Does NOT re-split
+// the vault into result cards — the document stays whole, matches get <mark>.
+const DF = {q:'', cur:-1};
+const dfInput = document.getElementById('docfind');
+const dfStats = document.getElementById('docfind-stats');
+const readerEl = document.getElementById('reader');
+const dfRx = q => new RegExp(q.replace(/[.*+?^[\]()|\\]/g,'\\$&'),'gi');
+
+function markHits(){
+  const rb = document.getElementById('reader-body');
+  rb.querySelectorAll('mark.hit').forEach(m=>{
+    const t=document.createTextNode(m.textContent); m.parentNode.replaceChild(t,m);
+  });
+  rb.normalize(); // re-merge text nodes split by old marks
+  if(!DF.q) return 0;
+  const rx=dfRx(DF.q); let count=0;
+  const w=document.createTreeWalker(rb,NodeFilter.SHOW_TEXT);
+  const texts=[]; let t;
+  while(t=w.nextNode()){
+    if(!t.nodeValue.trim()) continue;
+    if(t.parentElement&&t.parentElement.closest('script,style')) continue;
+    texts.push(t);
+  }
+  for(const tn of texts){
+    const s=tn.nodeValue; rx.lastIndex=0;
+    if(!rx.test(s)) continue;
+    rx.lastIndex=0;
+    const frag=document.createDocumentFragment(); let last=0, m;
+    while((m=rx.exec(s))){
+      if(m.index>last) frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+      const mk=document.createElement('mark'); mk.className='hit'; mk.textContent=m[0];
+      frag.appendChild(mk); count++;
+      last=m.index+m[0].length;
+      if(!m[0].length) rx.lastIndex++; // guard against zero-width loops
+    }
+    if(last<s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    tn.parentNode.replaceChild(frag,tn);
+  }
+  return count;
+}
+function setCurrent(){
+  const rb=document.getElementById('reader-body');
+  rb.querySelectorAll('mark.hit.cur').forEach(m=>m.classList.remove('cur'));
+  const marks=rb.querySelectorAll('mark.hit');
+  if(!marks.length){ DF.cur=-1; return; }
+  if(DF.cur<0) DF.cur=0; if(DF.cur>=marks.length) DF.cur=marks.length-1;
+  const m=marks[DF.cur]; m.classList.add('cur');
+  const r=m.getBoundingClientRect(), pr=readerEl.getBoundingClientRect();
+  if(r.top<pr.top+70||r.bottom>pr.bottom-20) m.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function updateDocFind(){
+  const n=markHits();
+  const marks=document.querySelectorAll('#reader-body mark.hit');
+  if(!DF.q){ dfStats.innerHTML=''; DF.cur=-1; return; }
+  if(!n){ dfStats.innerHTML='<span class="none">no matches</span>'; DF.cur=-1; }
+  else{ DF.cur=0; dfStats.textContent='1 / '+n; setCurrent(); }
+}
+function dfStep(d){
+  const marks=document.querySelectorAll('#reader-body mark.hit');
+  if(!marks.length) return;
+  DF.cur=(DF.cur+d+marks.length)%marks.length;
+  dfStats.textContent=(DF.cur+1)+' / '+marks.length;
+  setCurrent();
+}
+dfInput.oninput=e=>{ DF.q=e.target.value.trim(); updateDocFind(); };
+dfInput.onkeydown=e=>{
+  if(e.key==='Enter'){ e.preventDefault(); dfStep(e.shiftKey?-1:1); }
+  else if(e.key==='Escape'){ dfInput.value=''; DF.q=''; updateDocFind(); dfInput.blur(); }
+};
+document.getElementById('docfind-next').onclick=()=>dfStep(1);
+document.getElementById('docfind-prev').onclick=()=>dfStep(-1);
 
 // ---------- load ----------
 async function load(){

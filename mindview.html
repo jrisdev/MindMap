@@ -268,7 +268,7 @@ function draw(){
   for(const e of EDGES){
     const a=byId[e.source], b=byId[e.target]; if(!a||!b) continue;
     const pa=worldToScreen(a.x,a.y), pb=worldToScreen(b.x,b.y);
-    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#8a8a8a':'#232323';
+    ctx.strokeStyle=(hover&&(hover===a||hover===b))?'#8a8a8a':'#121212';
     ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
   }
@@ -276,13 +276,14 @@ function draw(){
   for(const n of NODES){
     const p=worldToScreen(n.x,n.y); const b=nodeBox(n);
     const c=nodeColor(n);
-    ctx.fillStyle='#000000';
+    ctx.fillStyle='rgba(0,0,0,0.35)';
     ctx.strokeStyle=hover===n?'#e6e6e6':c;
     ctx.lineWidth=hover===n?1.5:1;
+    ctx.fillRect(p.x-b.w/2, p.y-b.h/2, b.w, b.h);
     ctx.strokeRect(p.x-b.w/2, p.y-b.h/2, b.w, b.h);
     ctx.font=b.fs+'px ui-sans-serif,system-ui,sans-serif';
     ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle=hover===n?'#ffffff':'#b0b0b0';
+    ctx.fillStyle=hover===n?'#ffffff':'#e0e0e0';
     ctx.fillText(n.label, p.x, p.y+1);
   }
 }

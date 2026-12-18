@@ -5,19 +5,27 @@
 :root{--bg:#0e1013;--bg2:#151922;--fg:#e6e8ec;--dim:#9aa3b2;--line:#242a35;--acc:#7dd3a8;--acc2:#e6b566;--warn:#e6836a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-#topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:center;padding:16px 20px;background:linear-gradient(rgba(14,16,19,0.92) 60%,transparent);pointer-events:none}
+#topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:center;padding:16px 20px 12px;background:var(--bg);pointer-events:none}
 #topbar>*{pointer-events:auto}
 #topbar header{display:flex}
+#topbar::after{content:'';position:absolute;top:100%;left:0;right:0;height:14px;background:linear-gradient(rgba(14,16,19,0.92),transparent);pointer-events:none}
+html{scrollbar-gutter:stable}
 header{display:flex;gap:12px;align-items:center;width:100%}
 #brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk',system-ui,sans-serif;color:#fff;text-decoration:none;letter-spacing:2px;text-shadow:0 0 16px rgba(140,100,255,0.5),0 0 32px rgba(100,60,200,0.2)}
 #brand:hover{text-shadow:0 0 20px rgba(160,120,255,0.7),0 0 40px rgba(120,80,220,0.3)}
 #grow{flex:1}
 input,button,select{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 button{cursor:pointer}button:hover{border-color:var(--acc)}
-#q-wrap{position:relative;display:inline-block;width:min(320px,38vw)}
-#q{width:100%;padding-right:28px}
-#q-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--dim);font-size:16px;cursor:pointer;padding:2px 6px;line-height:1;display:none}
-#q-clear:hover{color:var(--fg)}
+/* one search-bar shell for both views: input + right-side control cluster */
+#q-wrap,#docfind-wrap{position:relative;display:none;align-items:center;width:min(320px,38vw);border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding-right:2px}
+#q,#docfind{flex:1;min-width:0;border:none;background:none;padding:6px 4px 6px 10px}
+#q:focus,#docfind:focus{outline:none;border:none}
+#q-wrap:focus-within,#docfind-wrap:focus-within{border-color:var(--acc)}
+.q-ctl{display:flex;align-items:center;gap:1px;padding-right:3px}
+#q-clear,#docfind-prev,#docfind-next{background:none;border:none;color:var(--dim);font-size:15px;cursor:pointer;padding:2px 6px;line-height:1}
+#q-clear:hover,#docfind-prev:hover,#docfind-next:hover{color:var(--fg);border:none}
+#docfind-stats{font-size:11px;color:var(--dim);white-space:nowrap}
+#docfind-stats.none{color:var(--warn)}
 .wrap{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 53px)}
 nav{border-right:1px solid var(--line);padding:14px 10px;background:var(--bg2)}
 nav b{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.9px;margin:12px 8px 6px}
@@ -82,13 +90,8 @@ article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(
   <header>
     <a href="#" id="brand" onclick="return goBack(event)" title="back to graph">MINDVIEW</a>
     <span id="grow"></span>
-    <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><button id="q-clear" title="clear search">×</button></span>
-    <span id="docfind-wrap" hidden>
-      <input id="docfind" placeholder="search within this document…" autocomplete="off">
-      <span id="docfind-stats"></span>
-      <button id="docfind-prev" title="previous match">↑</button>
-      <button id="docfind-next" title="next match">↓</button>
-    </span>
+    <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><span class="q-ctl"><button id="q-clear" title="clear search">×</button></span></span>
+    <span id="docfind-wrap"><input id="docfind" placeholder="search within this document…" autocomplete="off"><span class="q-ctl"><span id="docfind-stats"></span><button id="docfind-prev" title="previous match">↑</button><button id="docfind-next" title="next match">↓</button></span></span>
   </header>
 </div>
 <div id="stage">
@@ -332,8 +335,8 @@ function backToGraph(){
   setHeaderMode('graph');
 }
 function setHeaderMode(mode){
-  document.getElementById('q-wrap').style.display      = mode==='doc' ? 'none' : 'flex';
-  document.getElementById('docfind-wrap').style.display = mode==='doc' ? 'flex' : 'none';
+  document.getElementById('q-wrap').style.display      = mode==='doc' ? 'none'  : 'flex';
+  document.getElementById('docfind-wrap').style.display = mode==='doc' ? 'flex'  : 'none';
 }
 // The brand doubles as the back button while reading.
 function goBack(ev){
@@ -399,15 +402,17 @@ function setCurrent(){
 function updateDocFind(){
   const n=markHits();
   const marks=document.querySelectorAll('#reader-body mark.hit');
-  if(!DF.q){ dfStats.innerHTML=''; DF.cur=-1; return; }
-  if(!n){ dfStats.innerHTML='<span class="none">no matches</span>'; DF.cur=-1; }
-  else{ DF.cur=0; dfStats.textContent='1 / '+n; setCurrent(); }
+  document.getElementById('docfind-prev').style.display = DF.q?'block':'none';
+  document.getElementById('docfind-next').style.display = DF.q?'block':'none';
+  if(!DF.q){ dfStats.className=''; dfStats.innerHTML=''; DF.cur=-1; return; }
+  if(!n){ dfStats.className='none'; dfStats.textContent='no matches'; DF.cur=-1; }
+  else{ DF.cur=0; dfStats.className=''; dfStats.textContent='1 / '+n; setCurrent(); }
 }
 function dfStep(d){
   const marks=document.querySelectorAll('#reader-body mark.hit');
   if(!marks.length) return;
   DF.cur=(DF.cur+d+marks.length)%marks.length;
-  dfStats.textContent=(DF.cur+1)+' / '+marks.length;
+  dfStats.className=''; dfStats.textContent=(DF.cur+1)+' / '+marks.length;
   setCurrent();
 }
 dfInput.oninput=e=>{ DF.q=e.target.value.trim(); updateDocFind(); };

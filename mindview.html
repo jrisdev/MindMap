@@ -5,9 +5,10 @@
 :root{--bg:#0e1013;--bg2:#151922;--fg:#e6e8ec;--dim:#9aa3b2;--line:#242a35;--acc:#7dd3a8;--acc2:#e6b566;--warn:#e6836a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:12px 18px;background:#0e1013ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-h1{font-size:15px;margin:0;letter-spacing:.4px}
-h1 span{color:var(--acc)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:12px;align-items:center;padding:16px 20px;background:transparent;border-bottom:none}
+#brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk',system-ui,sans-serif;color:#fff;text-decoration:none;letter-spacing:2px;text-shadow:0 0 16px rgba(140,100,255,0.5),0 0 32px rgba(100,60,200,0.2)}
+#brand svg{width:24px;height:24px;filter:drop-shadow(0 0 8px rgba(125,211,168,0.6))}
+#brand:hover{text-shadow:0 0 20px rgba(160,120,255,0.7),0 0 40px rgba(120,80,220,0.3)}
 #grow{flex:1}
 input,button,select{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 button{cursor:pointer}button:hover{border-color:var(--acc)}
@@ -55,7 +56,7 @@ footer{color:var(--dim);font-size:12px;padding:18px 26px}
 .no-results{text-align:center;padding:40px;color:var(--dim)}
 
 /* graph-first layout */
-#stage{position:relative;height:calc(100vh - 96px);overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden}
 #graph{display:block;width:100%;height:100%;cursor:grab}
 #stage.reading #graph{display:none}
 #search-results{display:none;position:absolute;inset:0;overflow:auto;padding:24px;background:var(--bg)}
@@ -74,7 +75,10 @@ footer{color:var(--dim);font-size:12px;padding:18px 26px}
 #wikilink, a.wikilink{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--acc)}
 </style></head><body>
 <header>
-  <h1>Mind<span>View</span></h1>
+  <a href="#" id="brand" onclick="return false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+    MINDVIEW
+  </a>
   <span id="grow"></span>
   <select id="src" title="data source"><option value="snap">embedded snapshot</option><option value="live">live files</option></select>
   <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><button id="q-clear" title="clear search">×</button></span>
@@ -88,7 +92,7 @@ footer{color:var(--dim);font-size:12px;padding:18px 26px}
     <div id="reader-body"></div>
   </div>
 </div>
-<footer>MindView reads a folder of plain markdown and never uploads it anywhere. Regenerate the snapshot with <code>build_snap.py</code>, then reload.</footer>
+<footer style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:10px;color:#555;font-size:12px;background:linear-gradient(transparent,rgba(14,16,19,0.8));pointer-events:none">MindView reads a folder of plain markdown and never uploads it anywhere. Regenerate the snapshot with <code style="background:#1a1f2e;padding:2px 6px;border-radius:3px;color:#7dd3a8">build_snap.py</code>, then reload.</footer>
 <script id="snap" type="application/json">{"generated": "2026-12-18T05:26:55", "files": {"ideas.md": "# Ideas & Experiments\n\n## Candidate experiments\n- [ ] Compare quantization formats — measurable, large signal.\n- [ ] Probe set for refusal behavior — cheap before/after guardrail.\n- [ ] A tiny local server so fetch() works and the page auto-refreshes.\n\n## New ideas\n- (add here)\n\nRelated: [[profile.md]], [[memories.md]]\n", "memories.md": "# Memories\n\n*Dated log of notable moments and decisions. Newest at the bottom.*\n\n## 2026-12-18\n- **Vault created.** First shared project repo on GitHub. Plain markdown,\n  Obsidian-compatible, owned by the user.\n- **Ground rule established.** Never modify a repository that isn't the one\n  being worked on. Existing repos are read-only unless explicitly targeted.\n- **MindView opened.** A single-file dashboard that renders the vault as a\n  graph. Zero dependencies, works offline from `file://`.\n\nSee also: [[profile.md]]\n", "profile.md": "# User Profile\n\n*A living document of context and working preferences. Updated as things come up.*\n\n- **Identity:** The user. Prefers direct, plain answers with no hedging.\n- **Working style:** Builds, iterates, and removes. Likes small, reversible steps.\n- **Communication:** Short, precise. Dislikes boilerplate and filler.\n- **Tooling:** Keeps everything local. Plain files over databases.\n- **Note:** This is example data shipped with the repository — swap in your own\n  vault to see the graph render your own knowledge.\n\nSee also: [[memories.md]], [[ideas.md]]\n", "README.md": "# Shared Mind — Index\n\nA persistent memory vault for human–AI collaboration. Plain markdown,\nObsidian-compatible, owned entirely by the human — nothing is locked inside\nthe model's context window.\n\n## Structure\n- `profile.md` — what the AI knows about the user. Updated as things come up.\n- `ideas.md` — projects, experiments, sparks. Things to explore.\n- `memories.md` — dated log of notable moments and decisions.\n- `projects/` — one folder per project, each with a `project.json` manifest.\n\n## How this works\n1. In-session memory tools store short key-value facts — quick preferences.\n   That layer is NOT a vault.\n2. This folder is the deep layer: real files, real structure, readable,\n   editable, and portable. An AI reads it at the start of every session,\n   so continuity survives across conversations.\n3. Point Obsidian at this folder and it just works. Markdown is markdown.\n4. `projects/mindview/` contains MindView, a zero-dependency single-file\n   dashboard that renders this vault as an interactive graph.\n\n## Ground rules\n- The AI only writes here what is actually true or actually stated.\n- Uncertain memories are marked `(uncertain)` rather than dressed up.\n- Everything is editable. It's the user's disk.\n", "projects/index.json": "{\n  \"projects\": [\n    { \"id\": \"example-project\", \"title\": \"Example Project\", \"status\": \"active\" },\n    { \"id\": \"mindview\", \"title\": \"MindView — a GUI for the shared mind\", \"status\": \"active\" }\n  ]\n}\n", "projects/example-project/project.json": "{\n  \"id\": \"example-project\",\n  \"title\": \"Example Project — a demonstration manifest\",\n  \"status\": \"active\",\n  \"opened\": \"2026-12-18\",\n  \"owner\": \"human-assistant collaboration\",\n  \"summary\": \"A sample project manifest so the graph has a project node to render. Replace or extend with your own projects.\",\n  \"design\": {\n    \"data_flow\": \"project.json manifests are read by the dashboard and rendered as project cards.\",\n    \"no_tracking\": \"No analytics, no CDN, no network calls except reading local files.\"\n  },\n  \"next\": [\n    \"Wire this manifest into a real workflow.\",\n    \"Add an activity timeline built from dated headings.\"\n  ],\n  \"log\": [\n    { \"date\": \"2026-12-18\", \"note\": \"Example manifest created for the demo vault.\" }\n  ]\n}\n", "projects/mindview/project.json": "{\n  \"id\": \"mindview\",\n  \"title\": \"MindView — a GUI for the shared mind\",\n  \"status\": \"active\",\n  \"opened\": \"2026-12-18\",\n  \"owner\": \"human-assistant collaboration\",\n  \"summary\": \"Single-file HTML dashboard that reads a markdown knowledge vault and renders it as an interactive 2D graph. No build step, no dependencies, works offline from file://.\",\n  \"design\": {\n    \"data_flow\": \"mindview.html reads an embedded snapshot baked in by the sync script, or fetches sibling files in live mode.\",\n    \"render\": \"Hand-rolled markdown renderer and a canvas force-graph. No external libraries.\",\n    \"no_tracking\": \"No analytics, no CDN, no network calls except reading local files.\"\n  },\n  \"next\": [\n    \"Add an activity timeline built from dated headings in memories.md.\",\n    \"Option: a tiny local server script so fetch() works and the page auto-refreshes.\"\n  ],\n  \"log\": [\n    { \"date\": \"2026-12-18\", \"note\": \"Project opened. Built mindview.html + vault_sync.py.\" },\n    { \"date\": \"2026-12-18\", \"note\": \"Repository made public. Code moved to projects/mindview/.\" },\n    { \"date\": \"2026-12-18\", \"note\": \"Fuzzy search + clear button added.\" },\n    { \"date\": \"2026-12-18\", \"note\": \"Reworked into an Obsidian-style 2D spatial graph.\" }\n  ],\n  \"repo\": {\n    \"github\": \"jrisdev/mindView\",\n    \"visibility\": \"public\",\n    \"url\": \"https://github.com/jrisdev/mindView\",\n    \"location\": \"shared-mind/projects/mindview\"\n  }\n}\n", "projects/mindview/README.md": "# MindView\n\nA zero-dependency, single-file dashboard for exploring a personal knowledge vault.\n\n## Overview\n\nMindView turns a folder of plain markdown files into an interactive 2D graph:\nnodes float in space, connected by lines where [[profile.md]], [[memories.md]],\nand [[ideas.md]] cross-reference each other. A fuzzy search bar returns\nmatching tiles in real time. Clicking a node opens its page.\n\nOne HTML file, no build step, no dependencies — works offline from `file://`\nvia an embedded snapshot, or live via `fetch()` against a local server.\n\n## Structure\n\n- `mindview.html` — the entire application (graph, markdown renderer, search)\n- `vault_sync.py` — rebuilds the embedded snapshot and serves the vault live\n\n## Status\n\nActively developed. Part of the shared-mind knowledge infrastructure.\n"}, "nodes": [{"id": "ideas.md", "label": "ideas", "kind": "doc", "x": 154.0, "y": 96.0, "deg": 4}, {"id": "memories.md", "label": "memories", "kind": "doc", "x": -243.1, "y": 160.0, "deg": 4}, {"id": "profile.md", "label": "profile", "kind": "doc", "x": 352.0, "y": 128.0, "deg": 4}, {"id": "README.md", "label": "README", "kind": "doc", "x": -154.0, "y": -96.0, "deg": 3}, {"id": "projects/index.json", "label": "index", "kind": "index", "x": 243.1, "y": -160.0, "deg": 2}, {"id": "projects/example-project/project.json", "label": "project", "kind": "project", "x": -352.0, "y": -128.0, "deg": 1}, {"id": "projects/mindview/project.json", "label": "project", "kind": "project", "x": 154.0, "y": 96.0, "deg": 2}, {"id": "projects/mindview/README.md", "label": "README", "kind": "doc", "x": -243.1, "y": 160.0, "deg": 4}], "edges": [{"source": "ideas.md", "target": "profile.md"}, {"source": "ideas.md", "target": "memories.md"}, {"source": "memories.md", "target": "profile.md"}, {"source": "profile.md", "target": "projects/mindview/README.md"}, {"source": "memories.md", "target": "projects/mindview/README.md"}, {"source": "ideas.md", "target": "projects/mindview/README.md"}, {"source": "README.md", "target": "profile.md"}, {"source": "README.md", "target": "memories.md"}, {"source": "README.md", "target": "ideas.md"}, {"source": "projects/index.json", "target": "projects/mindview/project.json"}, {"source": "projects/mindview/README.md", "target": "projects/mindview/project.json"}, {"source": "projects/example-project/project.json", "target": "projects/index.json"}]}</script>
 <script>
 const S = JSON.parse(document.getElementById('snap').textContent);
@@ -178,43 +182,40 @@ function resize(){
 }
 function worldToScreen(x,y){ return {x:(x+panned.x)*scale+W/2, y:(y+panned.y)*scale+H/2}; }
 function screenToWorld(x,y){ return {x:(x-W/2)/scale-panned.x, y:(y-H/2)/scale-panned.y}; }
-// ---------- nebula background ----------
-let nebulaCache=null;
+// ---------- animated nebula background ----------
+let bgTime=0;
 function drawNebula(){
-  if(!nebulaCache||nebulaCache.width!==W||nebulaCache.height!==H){
-    const c=document.createElement('canvas'); c.width=W; c.height=H;
-    const x=c.getContext('2d');
-    // deep space gradient base
-    const g=x.createRadialGradient(W*0.5,H*0.5,0,W*0.5,H*0.5,Math.max(W,H)*0.7);
-    g.addColorStop(0,'#1a1028'); g.addColorStop(0.4,'#110d1e'); g.addColorStop(1,'#0e1013');
-    x.fillStyle=g; x.fillRect(0,0,W,H);
-    // scatter soft nebula blobs (deterministic positions based on canvas size)
-    const blobs=[
-      {rx:0.22,ry:0.28,r:0.18,c:'rgba(90,50,140,0.07)'},
-      {rx:0.75,ry:0.22,r:0.22,c:'rgba(60,40,120,0.06)'},
-      {rx:0.5,ry:0.7,r:0.25,c:'rgba(80,45,130,0.05)'},
-      {rx:0.15,ry:0.75,r:0.15,c:'rgba(100,60,150,0.04)'},
-      {rx:0.82,ry:0.68,r:0.19,c:'rgba(70,50,130,0.05)'},
-      {rx:0.45,ry:0.35,r:0.30,c:'rgba(50,30,100,0.04)'},
-      {rx:0.65,ry:0.5,r:0.14,c:'rgba(110,70,160,0.04)'},
-    ];
-    for(const b of blobs){
-      const bx=b.rx*W, by=b.ry*H, br=b.r*Math.min(W,H);
-      const rg=x.createRadialGradient(bx,by,0,bx,by,br);
-      rg.addColorStop(0,b.c); rg.addColorStop(1,'transparent');
-      x.fillStyle=rg; x.beginPath(); x.arc(bx,by,br,0,Math.PI*2); x.fill();
-    }
-    // tiny stars
-    x.fillStyle='rgba(200,190,230,0.35)';
-    const seed=W*7919+H*104729;
-    for(let i=0;i<60;i++){
-      const sx=((seed*(i+1)*13)%W), sy=((seed*(i+1)*29)%H);
-      const sr=0.5+((seed*(i+1)*7)%3)*0.4;
-      x.beginPath(); x.arc(sx,sy,sr,0,Math.PI*2); x.fill();
-    }
-    nebulaCache=c;
+  bgTime+=0.0003;
+  const g=ctx.createRadialGradient(W*0.5+Math.sin(bgTime)*20,H*0.5+Math.cos(bgTime*0.7)*15,0,W*0.5,H*0.5,Math.max(W,H)*0.75);
+  g.addColorStop(0,'#1e1230'); g.addColorStop(0.35,'#130e22'); g.addColorStop(0.7,'#0f0c18'); g.addColorStop(1,'#0a0812');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // drifting nebula blobs
+  const blobs=[
+    {rx:0.22,ry:0.28,r:0.20,c:'rgba(90,50,140,0.08)',dx:0.3,dy:0.2,s:0.5},
+    {rx:0.75,ry:0.22,r:0.24,c:'rgba(60,40,120,0.07)',dx:-0.2,dy:0.3,s:0.7},
+    {rx:0.5,ry:0.7,r:0.28,c:'rgba(80,45,130,0.06)',dx:0.25,dy:-0.15,s:0.4},
+    {rx:0.15,ry:0.75,r:0.17,c:'rgba(100,60,150,0.05)',dx:-0.3,dy:0.25,s:0.6},
+    {rx:0.82,ry:0.68,r:0.21,c:'rgba(70,50,130,0.06)',dx:0.2,dy:-0.3,s:0.8},
+    {rx:0.45,ry:0.35,r:0.32,c:'rgba(50,30,100,0.05)',dx:-0.15,dy:0.2,s:0.55},
+    {rx:0.65,ry:0.5,r:0.16,c:'rgba(110,70,160,0.05)',dx:0.35,dy:0.15,s:0.65},
+  ];
+  for(const b of blobs){
+    const bx=(b.rx+Math.sin(bgTime*b.s)*b.dx)*W;
+    const by=(b.ry+Math.cos(bgTime*b.s*0.8)*b.dy)*H;
+    const br=b.r*Math.min(W,H);
+    const rg=ctx.createRadialGradient(bx,by,0,bx,by,br);
+    rg.addColorStop(0,b.c); rg.addColorStop(1,'transparent');
+    ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(bx,by,br,0,Math.PI*2); ctx.fill();
   }
-  ctx.drawImage(nebulaCache,0,0);
+  // tiny sharp stars — ~33% more, no blur
+  for(let i=0;i<80;i++){
+    const seed=W*7919+H*104729;
+    const sx=((seed*(i+1)*13+Math.sin(bgTime*0.2+i)*50+500)%W);
+    const sy=((seed*(i+1)*29+Math.cos(bgTime*0.15+i)*40+400)%H);
+    const twinkle=0.15+Math.abs(Math.sin(bgTime*2+i*0.7))*0.25;
+    ctx.fillStyle=`rgba(220,210,255,${twinkle})`;
+    ctx.fillRect(sx,sy,1.2,1.2);
+  }
 }
 function draw(){
   ctx.clearRect(0,0,W,H);

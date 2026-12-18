@@ -52,6 +52,20 @@ function kindOf(k) {
   return "doc";
 }
 
+// Single source of truth for a node's label: the document's own title.
+// markdown -> first H1 line; JSON -> "title" field. Falls back to the stem.
+function titleOf(k, content) {
+  if (k.endsWith(".json")) {
+    try {
+      const p = JSON.parse(content);
+      if (typeof p.title === "string" && p.title.trim()) return p.title.trim();
+    } catch {}
+    return null;
+  }
+  const m = content.match(/^#\s+(.+)$/m);
+  return m ? m[1].trim() : null;
+}
+
 export async function build() {
   const files = await listFiles(VAULT);
   const ids = Object.keys(files).sort();
@@ -66,7 +80,7 @@ export async function build() {
     const stem = k.split("/").pop();
     return {
       id: k,
-      label: stem.endsWith(".md") ? stem.slice(0, -3) : stem,
+      label: titleOf(k, files[k]) || (stem.endsWith(".md") ? stem.slice(0, -3) : stem),
       kind: kindOf(k),
       x: +(352 * Math.cos(a)).toFixed(1),
       y: +(240 * Math.sin(a)).toFixed(1),

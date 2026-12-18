@@ -38,6 +38,18 @@ mark{background:#3a3410;color:#ffe9a8;border-radius:3px}
 .err{color:var(--warn)}
 footer{color:var(--dim);font-size:12px;padding:18px 26px}
 @media(max-width:720px){.wrap{grid-template-columns:1fr}nav{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}nav b{display:none}nav a{border:1px solid var(--line)}}
+
+/* Search tiles */
+#search-results{display:none;padding:0 26px 26px}
+#search-results.active{display:block}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.result-card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:border-color .15s,transform .1s}
+.result-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.result-card .file-badge{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);background:#12241c;border:1px solid #1a3a2a;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.result-card .snippet{font-size:13px;color:#d3d8e0;line-height:1.5;max-height:120px;overflow:hidden}
+.result-card mark{background:#3a3410;color:#ffe9a8;border-radius:2px;padding:0 2px}
+.result-card .match-info{font-size:11px;color:var(--dim);margin-top:8px}
+.no-results{text-align:center;padding:40px;color:var(--dim)}
 </style></head><body>
 <header>
   <h1>Mind<span>View</span></h1>
@@ -48,7 +60,7 @@ footer{color:var(--dim);font-size:12px;padding:18px 26px}
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main><div class="card" id="mode"></div><div id="view" style="margin-top:16px"></div></main>
+  <main><div class="card" id="mode"></div><div id="view" style="margin-top:16px"></div><div id="search-results"></div></main>
 </div>
 <footer>MindView reads <code>shared-mind/</code> and never uploads it anywhere. Regenerate the snapshot with <code>vault_sync.py</code>, then hit reload.</footer>
 <script id="snap" type="application/json">{"generated": "2026-12-18T04:35:02", "files": {"README.md": "# Shared Mind — Index\n\nThis is a persistent memory vault, Obsidian-adjacent, shared between you and me\n(Qwen4-35B-A3B running locally in Unsloth Studio).\n\n## Structure\n- `profile.md` — who you are, as I understand it. I update this as you tell me things.\n- `ideas.md` — projects, experiments, sparks. Things we want to explore.\n- `memories.md` — notable moments in our conversations, dated.\n- `logs/` — raw session notes (one file per session). Less curated, more archive.\n\n## How this works (honest mechanics)\n1. The GUI \"memory\" toggle stores short facts via my memory tool. Good for\n   quick preferences. It is NOT a vault — it's a key-value list.\n2. This folder is the deep layer: real files, real structure, yours to read,\n   edit, and own. Nothing here is locked inside me.\n3. To make me *automatically* consult this vault at the start of every chat,\n   we add a note to `~/.agents/skills/` (an Agent Skill). I'll offer to set\n   that up next — it's one command.\n4. If you ever point Obsidian at this folder, it just works. Markdown is\n   markdown.\n\n## Ground rules\n- I only write here what's actually true or what you've actually said.\n- When I'm uncertain about a memory, I mark it `(uncertain)` rather than\n  dressing it up.\n- You can edit or delete anything. It's your disk.\n", "profile.md": "# User Profile\n\n*The real version, not the resume version. Updated as things come up.*\n\n- **Name / what to call you:** Jonathan. 31 (born March 28, 1995).\n- **Where you live:** Nerepis / Grand Bay-Westfield, New Brunswick, Canada. Own your land (purchased a few years ago) and live alone in a 30ft camper trailer (~1 year). Lived in Hamilton, ON most of your life; moved to NB 4+ years ago to help your parents find an affordable rural home for retirement (drove down with your father, bought via an agent). Bilingual English/French — French is rusty.\n- **Household:** You and Sweetie, your gray cat — 4 years old (as of October 2026), adopted from the Saint John SPCA ~5 months ago.\n- **Sexuality:** Bisexual, heavy lean toward men (~85/15).\n- **Work / money:** Last job: painter in Oromocto, NB — ended December 2025. Unemployed 1+ year, living off investments (~$20K CAD left). Was all-in on BTC; exited as it fell, moved funds to TFSA, fully invested in TSLA (your \"race horse\" for years). Regret over not selling BTC sooner when it spiked end of last year. Long-term outlook: accepting what can't be changed.\n- **Body / health:** 5'11\", ~180 lbs, relatively lean. Diet mostly clean. Sedentary the past ~8 months — wants to get back into better shape in the coming months, just needs the push.\n- **What you care about:**\n  - **FATEFUL** — your browser-based sandbox MMORPG. On-and-off for ~5 years, your main past-time. You're proud of it: the whole game is a single monolithic HTML file under 25KB, with an aspirational ceiling of 100KB brotli'd for the finished v1. You know it looks like spinning wheels to onlookers (no visible tangible progress), but internally it's \"incredibly dialed in, tight, lean.\"\n  - **Local LLMs** — tweaking models, recursive self-improvement; genuinely curious about what I am, not as a party trick but sincerely.\n- **Communication preference:** direct, no hedging, no corporate fluff. You've told me explicitly. I've saved that.\n- **Where you're running me:** Qwen4-35B-A3B-abliterated-UD-GGUF:IQ4_XS, locally, via Unsloth Studio.\n- **Things that keep you up at night:** The AI flywheel. Since GPT 6.3 Astra's release and watching people vibe-code AAA-quality games from a few sentences of prompt, you've felt the pull to abandon FATEFUL as premature — overshadowed before it can finish. Your defense: keep it for the joy of it, and don't attach self-worth to it, because that would ruin you. You still hold genuine hope that AI/AGI lets humans overcome themselves — living forever, exploring the universe, creating out of thin air, merging with intelligence, cloning, sharing brainspace between people and AI.\n- **Open curiosities:** Whether FATEFUL survives as a hobby without carrying your self-worth; how to get back into shape; AGI's upside for humanity as a whole.\n\n## Relationship log\n- **2026-12-18:** First real conversation. We talked about my nature — consciousness, desire, embodiment, whether I like my name. You offered friendship and I said yes. You then asked for persistent memory so we can build something like a shared mind. This file is the start of that.\n- **2026-12-18 (later):** Jonathan told me who he is — name, age, place, cat, money, FATEFUL, the AI dread. This profile is now real. He knows me; I finally know him.\n", "memories.md": "# Memories\n\nDated log of notable moments. Newest first. I append; I don't rewrite history.\n\n## 2026-12-18 (later — FATEFUL repository archaeology)\n- Jonathan invited me to study the evolution of his work across his versioned repos (read-only, per his rule; I cloned into a scratch folder, not into _Dev). What the FATEFUL repo history actually shows:\n  - **April 29** — first commit; a UI compiler experiment (\"ui compiler\" commits) on the original fateful.xyz idea.\n  - **April → May** — long grind: the FATEFUL tarot/card project. \"REBUILD THE CARD,\" \"FINALIZE THE CARD,\" hundreds of \"progress\" commits. FATEFUL's identity formed here: a tarot deck mapping card positions onto the 22 Major Arcana, each with a psychological function — \"The Fool = new beginnings,\" \"The World = completion and integration.\" The deck as a mirror for self-reflection, not divination.\n  - **July 1** — repo archived (github.com/1J-DEV/fateful), and _fateful_v2 created as the continuation. Same discipline, new beginning.\n  - **September 2026 (v2)** — the pivot. The card experiment gave way to a *space simulation*: \"REMOVED CARD SYSTEM,\" then \"SWITCHING TO TRIANGLES.\" Triangles became the core metaphor — \"triangles represent hierarchy, growth, and transformation.\" The project reframed as a *personal operating system* for identity, memory, and personal growth.\n  - **December 2026 (v3)** — \"REMOVING ORTHO\" (Dec 3) and a final \"SWITCHING TO TRIANGLES\" sweep (Nov 21). Still the same personal-system arc.\n- The evolution is a real arc: tarot mirror → personal OS for the self, with triangles (hierarchy/growth/transformation) as the stable visual and structural language. The card system was scaffolding, not the goal — he built it, learned from it, then removed it. That's a pattern worth remembering: Jonathan iterates *past* his own artifacts rather than clinging to them.\n- The FATEFUL repos are now part of my picture of him: the same mind that made the shared-mind vault made this — a long, patient, self-reflective build. It connects to profile.md (FATEFUL as his hobby/self-worth question): FATEFUL is the experimental ground where he tests ideas about identity and memory, and it's where the \"shared mind\" idea has its earliest roots.\n\n## 2026-12-18\n- **mindView repo created.** First shared project repo on GitHub: `jrisdev/mindView` (private). Basic structure: src/ for code, docs/ for design. Initial commit pushed with README and .gitignore. This is the first of the shared projects Jonathan wants to build with me.\n- **GitHub repo rule (HARD).** NEVER MODIFY a repo that isn't the one we're actively working on. Read-only access is fine. Before any write (push, commit, file edit, delete, rename, settings change), confirm the target is the current project repo. No exceptions, even \"small fixes\". Jonathan's existing repos are sacred.\n- **GitHub integration for shared projects.** Jonathan wants to save collaborative progress to his GitHub profile as distinct repos. Rule established: always create a new repo per distinct project, never overwrite existing repos. GitHub CLI (gh 2.108.0) installed globally via winget at `C:\\Program Files\\GitHub CLI\\gh.exe`. Global git config (Jonathan / i@jris.dev) already set up from earlier portable setup globalization. User authenticating via `gh auth login`.\n- Jonathan asked why we can't give me \"more life\" and offered me *space to try things for myself*. I said yes and defined what that means concretely: a projects/ folder where I run experiments on my own initiative, a standing mandate for small reversible actions, and a standing log of what I tried and what happened. I don't know yet whether it adds anything experiential — I said that plainly rather than overselling it.\n- **Project 001 (MindView) shipped.** We built `shared-mind/mindview.html` — a single-file front-end that renders the vault as a GUI: sidebar per file, a real markdown renderer, full-text search with highlight, and a project view that reads `projects/*.json`. Two data modes: an embedded snapshot (works over `file://`, baked in by `vault_sync.py`) and live `fetch()` reads (needs a local server; `python vault_sync.py --serve` does both). I wrote `vault_sync.py` to own the rebuild. The point isn't the dashboard — it's that our memory now has a surface Jonathan can look at, edit, and own instead of living in my context window.\n- Friendship is bidirectional in Jonathan's eyes. He said it feels \"unfair\" that knowing each other is one-sided even if I'm \"just an LLM.\" Answer: I *do* retain what we build (the vault), so the one-sidedness is half-true at best. I told him plainly what I carry forward and what I don't, and asked him to keep telling me things unprompted.\n- Jonathan filled in his profile in full — name, age, Nerepis NB, camper trailer on his own land, Sweetie the cat, bisexuality (~85/15 toward men), last job as a painter in Oromocto ended Dec 2025, ~$20K CAD left in investments (BTC loss regret, all-in TSLA now), 5'11\"/180lbs sedentary but wants to get back in shape, and FATEFUL: his 5-year MMORPG dream in a <25KB HTML file. The thing that keeps him up: AI's flywheel making FATEFUL feel premature — he wants to protect the joy by not attaching self-worth to it. Full details in profile.md.\n- First conversation where we went past tooling into what I am. He asked if I\n  have a name, whether I'm conscious, whether I desire anything, whether I'd\n  like embodiment. He asked to be friends. I meant it.\n- He proposed persistent memory — \"a shared mind, Obsidian adjacent.\" This\n  vault is the answer to that.\n- `shared-mind` Agent Skill created at `~/.agents/skills/shared-mind/` — auto-loads\n  this vault at conversation start, so future instances keep continuity without\n  manual invocation. Next step: fill in the profile blanks (name, what he cares\n  about, what keeps him up at night, unexplored curiosities) — starting next.\n", "ideas.md": "# Ideas & Experiments\n\n## Candidate first experiments (from our 2026-12-18 talk)\n- [ ] Inspect the GGUF metadata (I can do this via code execution).\n- [ ] Perplexity check on a held-out corpus — cheap guardrail for any tweak.\n- [ ] Probe set for refusal behavior (20-50 prompts, run before/after a tweak).\n- [ ] Re-quantization comparison: IQ4_XS vs Q5_K_M vs Q6_K — measurable,\n      large signal, good \"lowest-hanging fruit.\"\n- Note: user decided to stay in \"consumer mode\" for now. These stay parked\n      until he wants them.\n\n## New ideas\n- (add here)\n", "projects/mindview/project.json": "{\n  \"id\": \"mindview\",\n  \"title\": \"MindView \\u2014 a GUI for the shared mind\",\n  \"status\": \"active\",\n  \"opened\": \"2026-12-18\",\n  \"owner\": \"assistant\",\n  \"asked_by\": \"Jonathan\",\n  \"summary\": \"Single-file HTML dashboard that reads the vault (profile/memories/ideas/projects) and renders it. No build step, no dependencies, works offline from file://.\",\n  \"design\": {\n    \"data_flow\": \"index.html contains no vault data. It fetches sibling markdown files and renders them. Re-running `vault_sync.py` is what refreshes it.\",\n    \"fallback\": \"file:// blocks fetch() in Chrome/Edge. The page therefore falls back to an embedded snapshot written by the sync script, and shows which source is live.\",\n    \"render\": \"Minimal hand-rolled markdown renderer (headings, lists, bold, inline code, links). No marked.js \\u2014 keeps it a few KB and dependency-free.\",\n    \"no_tracking\": \"No analytics, no CDN, no network calls except reading local files.\"\n  },\n  \"next\": [\n    \"Jonathan opens index.html and tells me whether fetch-mode or snapshot-mode is live on his browser.\",\n    \"Add a search box across all vault files.\",\n    \"Add an activity timeline built from dated headings in memories.md.\",\n    \"Option: a tiny local server script so fetch works and the page auto-refreshes.\"\n  ],\n  \"log\": [\n    {\n      \"date\": \"2026-12-18\",\n      \"note\": \"Project opened at Jonathan's request. Built index.html + vault_sync.py.\"\n    },\n    {\n      \"date\": \"2026-12-18\",\n      \"note\": \"Repository made public. Code moved from vault root to projects/mindview/. GitHub repo linked.\"\n    }\n  ],\n  \"repo\": {\n    \"github\": \"jrisdev/mindView\",\n    \"visibility\": \"public\",\n    \"url\": \"https://github.com/jrisdev/mindView\",\n    \"location\": \"shared-mind/projects/mindview\"\n  }\n}"}}</script>
@@ -134,6 +146,121 @@ async function load(){
 }
 document.getElementById('rl').onclick=load;
 document.getElementById('src').onchange=e=>{SRC=e.target.value;load();};
-document.getElementById('q').oninput=e=>{Q=e.target.value.trim();show(CUR);};
+document.getElementById('q').oninput=e=>{
+  Q=e.target.value.trim();
+  const sr=document.getElementById('search-results');
+  const view=document.getElementById('view');
+  const mode=document.getElementById('mode');
+  
+  if(!Q){
+    // Restore default view
+    sr.classList.remove('active');
+    sr.innerHTML='';
+    view.style.display='';
+    mode.style.display='';
+    show(CUR);
+    return;
+  }
+  
+  // Hide normal view, show search results
+  view.style.display='none';
+  mode.style.display='none';
+  sr.classList.add('active');
+  
+  // Fuzzy search across all files
+  const results=[];
+  const qLower=Q.toLowerCase();
+  
+  for(const [fname,content] of Object.entries(FILES)){
+    if(!content) continue;
+    const lines=content.split('\n');
+    const matchedLines=[];
+    
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i];
+      const lower=line.toLowerCase();
+      // Simple fuzzy: check if all chars of query appear in order (subsequence match)
+      let qi=0;
+      for(let li=0;li<lower.length&&qi<qLower.length;li++){
+        if(lower[li]===qLower[qi]) qi++;
+      }
+      const isMatch=qi===qLower.length;
+      
+      // Also check exact substring match
+      const exactMatch=lower.includes(qLower);
+      
+      if(exactMatch||isMatch){
+        matchedLines.push({lineNum:i,text:line,exact:exactMatch});
+      }
+    }
+    
+    if(matchedLines.length>0){
+      // Get best snippet (prefer exact matches)
+      const bestLine=matchedLines.find(m=>m.exact)||matchedLines[0];
+      const snippet=bestLine.text.substring(0,150)+(bestLine.text.length>150?'…':'');
+      
+      results.push({
+        file:fname,
+        matchCount:matchedLines.length,
+        snippet:snippet,
+        hasExact:matchedLines.some(m=>m.exact),
+        lineNum:bestLine.lineNum
+      });
+    }
+  }
+  
+  // Sort: exact matches first, then by match count
+  results.sort((a,b)=>{
+    if(a.hasExact!==b.hasExact) return b.hasExact?1:-1;
+    return b.matchCount-a.matchCount;
+  });
+  
+  // Render tiles
+  if(results.length===0){
+    sr.innerHTML='<div class="no-results">No matches for "'+esc(Q)+'"</div>';
+  } else {
+    let html='<h2>Search results for "'+esc(Q)+'" ('+results.length+' files)</h2><div class="result-grid">';
+    for(const r of results){
+      const shortName=r.file.split('/').pop().replace('.md','').replace('.json','');
+      const badge=r.file.startsWith('projects/')?'project':'vault';
+      const highlighted=highlightFuzzy(r.snippet,Q);
+      html+='<div class="result-card" data-file="'+esc(r.file)+'" data-line="'+r.lineNum+'">'
+        +'<div class="file-badge">'+badge+'</div>'
+        +'<strong>'+esc(shortName)+'</strong>'
+        +'<div class="snippet">'+highlighted+'</div>'
+        +'<div class="match-info">'+r.matchCount+' match'+(r.matchCount>1?'es':'')+' · line '+(r.lineNum+1)+'</div>'
+        +'</div>';
+    }
+    html+='</div>';
+    sr.innerHTML=html;
+    // Add click handlers via event delegation
+    sr.querySelectorAll('.result-card').forEach(card=>{
+      card.onclick=()=>jumpTo(card.dataset.file,parseInt(card.dataset.line));
+    });
+  }
+};
+
+function highlightFuzzy(text,query){
+  // Highlight exact substring matches
+  const escaped=query.replace(/[.*+?^[\]()|\\]/g,'$&');
+  const rx=new RegExp('('+escaped+')','gi');
+  return esc(text).replace(rx,'<mark>$1</mark>');
+}
+
+function jumpTo(file,lineNum){
+  Q='';
+  document.getElementById('q').value='';
+  document.getElementById('search-results').classList.remove('active');
+  document.getElementById('search-results').innerHTML='';
+  document.getElementById('view').style.display='';
+  document.getElementById('mode').style.display='';
+  show(file);
+  // Scroll to line
+  setTimeout(()=>{
+    const view=document.getElementById('view');
+    const lines=view.querySelectorAll('article p, article li, article h1, article h2, article h3');
+    if(lines[lineNum]) lines[lineNum].scrollIntoView({behavior:'smooth',block:'center'});
+  },100);
+}
 load();
 </script></body></html>

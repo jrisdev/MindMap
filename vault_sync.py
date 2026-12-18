@@ -6,9 +6,9 @@ Usage:  python vault_sync.py            # rebuild snapshot
 """
 import datetime, json, os, re, shutil, sys, webbrowser
 
-VAULT = os.path.dirname(os.path.abspath(__file__))
+VAULT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 DOC = ["README.md", "profile.md", "memories.md", "ideas.md"]
-MINDVIEW = os.path.join(VAULT, "mindview.html")
+MINDVIEW = os.path.join(VAULT, "projects", "mindview", "mindview.html")
 PROJECTS = os.path.join(VAULT, "projects")
 PLACEHOLDER = "__SNAP__"
 
@@ -31,9 +31,10 @@ def collect():
         if other.endswith(".md") and other not in DOC and not other.startswith("_"):
             files[other] = read(os.path.join(VAULT, other))
     if os.path.isdir(PROJECTS):
-        for f in sorted(os.listdir(PROJECTS)):
-            if f.endswith(".json") and f != "index.json":
-                files["projects/" + f] = read(os.path.join(PROJECTS, f))
+        for d in sorted(os.listdir(PROJECTS)):
+            pj = os.path.join(PROJECTS, d, "project.json")
+            if os.path.isfile(pj):
+                files[f"projects/{d}/project.json"] = read(pj)
     return files
 
 

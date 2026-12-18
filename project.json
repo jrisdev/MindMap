@@ -1,0 +1,37 @@
+{
+  "id": "mindview",
+  "title": "MindView \u2014 a GUI for the shared mind",
+  "status": "active",
+  "opened": "2026-12-18",
+  "owner": "assistant",
+  "asked_by": "Jonathan",
+  "summary": "Single-file HTML dashboard that reads the vault (profile/memories/ideas/projects) and renders it. No build step, no dependencies, works offline from file://.",
+  "design": {
+    "data_flow": "index.html contains no vault data. It fetches sibling markdown files and renders them. Re-running `vault_sync.py` is what refreshes it.",
+    "fallback": "file:// blocks fetch() in Chrome/Edge. The page therefore falls back to an embedded snapshot written by the sync script, and shows which source is live.",
+    "render": "Minimal hand-rolled markdown renderer (headings, lists, bold, inline code, links). No marked.js \u2014 keeps it a few KB and dependency-free.",
+    "no_tracking": "No analytics, no CDN, no network calls except reading local files."
+  },
+  "next": [
+    "Jonathan opens index.html and tells me whether fetch-mode or snapshot-mode is live on his browser.",
+    "Add a search box across all vault files.",
+    "Add an activity timeline built from dated headings in memories.md.",
+    "Option: a tiny local server script so fetch works and the page auto-refreshes."
+  ],
+  "log": [
+    {
+      "date": "2026-12-18",
+      "note": "Project opened at Jonathan's request. Built index.html + vault_sync.py."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Repository made public. Code moved from vault root to projects/mindview/. GitHub repo linked."
+    }
+  ],
+  "repo": {
+    "github": "jrisdev/mindView",
+    "visibility": "public",
+    "url": "https://github.com/jrisdev/mindView",
+    "location": "shared-mind/projects/mindview"
+  }
+}

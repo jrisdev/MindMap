@@ -498,7 +498,7 @@ async function load(){
       if(got) FILES=out;
     }catch(e){ /* offline or file:// CORS — snapshot already in place */ }
   }
-  setTimeout(()=>window.removeEventListener('unhandledrejection',suppress),0);
+  // (no unhandledrejection listener needed — fetch only runs on http/https)
   buildGraph();
   // fit view
   if(NODES.length){

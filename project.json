@@ -26,6 +26,10 @@
     {
       "date": "2026-12-18",
       "note": "Repository made public. Code moved from vault root to projects/mindview/. GitHub repo linked."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Verified: snapshot mode works in Jonathan's browser. Repo structure cleaned up (removed 001- prefix). All changes committed and pushed."
     }
   ],
   "repo": {

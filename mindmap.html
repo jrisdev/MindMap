@@ -10,7 +10,7 @@ body{margin:0;user-select:none;-webkit-user-select:none;background:var(--bg);col
 #topbar>*{pointer-events:auto}
 #topbar header{display:flex}
 #topbar::after{content:none}
-body.search #topbar #brand{display:none}
+/* brand stays visible during search — sticky sr-head prevents clash */
 html{scrollbar-gutter:stable}
 /* custom scrollbar — dark theme */
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -387,8 +387,6 @@ function backToGraph(){
 function setHeaderMode(mode){
   document.getElementById('q-wrap').style.display      = mode==='doc' ? 'none'  : 'flex';
   document.getElementById('docfind-wrap').style.display = mode==='doc' ? 'flex'  : 'none';
-  // while search results are on screen, hide the logo so scrolling content never clashes with it
-  document.body.classList.toggle('search', document.getElementById('search-results').classList.contains('active'));
 }
 // The brand doubles as the back button while reading or searching.
 function goBack(ev){

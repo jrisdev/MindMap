@@ -2,13 +2,13 @@ import os, json, re, sys, datetime
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 VAULT = os.path.abspath(os.path.join(BASE, "..", ".."))   # shared-mind/
-EX = os.path.join(BASE, "example")                        # example vault shipped in repo
+DATA = os.path.join(BASE, "data")                          # data vault shipped in repo
 
 def read(p):
     with open(p, encoding="utf-8", errors="replace") as f:
         return f.read()
 
-SKIP = {"example", "_snap.json", "_snap_example.json", "_head.html", "_app.js", "_tail.html"}
+SKIP = {"data", "_snap.json", "_snap_example.json", "_head.html", "_app.js", "_tail.html"}
 
 def list_files(root):
     out = {}
@@ -110,8 +110,8 @@ def snapshot(files):
     }
 
 def build(mode="snap"):
-    if mode == "example" or not os.path.isdir(VAULT) or not os.path.isdir(os.path.join(VAULT, "logs")):
-        files = list_files(EX)
+    if mode == "data" or not os.path.isdir(VAULT) or not os.path.isdir(os.path.join(VAULT, "logs")):
+        files = list_files(DATA)
     else:
         files = list_files(VAULT)
     return snapshot(files)

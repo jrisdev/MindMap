@@ -20,13 +20,13 @@ snapshot, or live via `fetch()` against a local server.
 
 - `mindview.html` — the entire application (UI, markdown renderer, search)
 - `vault_sync.py` — rebuilds the embedded snapshot and serves the vault live
-- `build_snap.py` — generates the embedded snapshot for the example vault
+- `build_snap.py` — generates the embedded snapshot for the data vault
 
-## Example Data
+## Data
 
-The repo ships with an `example/` folder containing dummy vault data.
+The repo ships with a `data/` folder containing sample vault nodes.
 Public visitors can download the repo and open `mindview.html` directly to
-see the graph render with example nodes and connections.
+see the graph render with sample nodes and connections.
 
 ## Status
 

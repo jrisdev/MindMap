@@ -1,0 +1,22 @@
+function openNode(n){
+  CUR=n.id;
+  document.getElementById('stage').classList.add('reading');
+  document.getElementById('reader').hidden=false;
+  setHeaderMode('doc');
+  document.getElementById('search-results').classList.remove('active');
+  let body;
+  if(n.id.endsWith('.json')){
+    let p; try{ p=JSON.parse(FILES[n.id]||'{}'); }catch(e){ p={title:'broken json',summary:String(e)}; }
+    body='<h2>'+esc(p.title||n.id)+'</h2>'
+      +'<div class="kv"><div>status</div><div><span class="pill">'+esc(p.status||'?')+'</span></div>'
+      +'<div>id</div><div>'+esc(p.id||'')+'</div><div>opened</div><div>'+esc(p.opened||'')+'</div>'
+      +'<div>summary</div><div>'+esc(p.summary||'')+'</div></div>'
+      +'<h2>design</h2>'+md(Object.entries(p.design||{}).map(a=>'- **'+a[0]+':** '+a[1]).join('\n')||'- —')
+      +'<h2>next</h2>'+md((p.next||[]).map(x=>'- '+x).join('\n')||'- —')
+      +'<h2>log</h2>'+md((p.log||[]).map(x=>'- **'+x.date+'** — '+x.note).join('\n')||'- —');
+  } else {
+    body='<article>'+md(FILES[n.id]||'(empty)')+'</article>';
+  }
+  const rb=document.getElementById('reader-body'); rb.innerHTML=body;
+  document.getElementById('docfind-wrap').hidden=false;
+  DF.q=''; DF.cur=-1; 

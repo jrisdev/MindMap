@@ -7,7 +7,6 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:12px;align-items:center;padding:16px 20px;background:transparent;border-bottom:none}
 #brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk',system-ui,sans-serif;color:#fff;text-decoration:none;letter-spacing:2px;text-shadow:0 0 16px rgba(140,100,255,0.5),0 0 32px rgba(100,60,200,0.2)}
-#brand svg{width:24px;height:24px;filter:drop-shadow(0 0 8px rgba(125,211,168,0.6))}
 #brand:hover{text-shadow:0 0 20px rgba(160,120,255,0.7),0 0 40px rgba(120,80,220,0.3)}
 #grow{flex:1}
 input,button,select{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
@@ -83,14 +82,9 @@ article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(
 #wikilink, a.wikilink{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--acc)}
 </style></head><body>
 <header>
-  <a href="#" id="brand" onclick="return false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-    MINDVIEW
-  </a>
+  <a href="#" id="brand" onclick="return false">MINDVIEW</a>
   <span id="grow"></span>
-  <select id="src" title="data source"><option value="snap">embedded snapshot</option><option value="live">live files</option></select>
   <span id="q-wrap"><input id="q" placeholder="search everything…" autocomplete="off"><button id="q-clear" title="clear search">×</button></span>
-  <button id="rl" title="re-read the vault">reload</button>
 </header>
 <div id="stage">
   <canvas id="graph"></canvas>
@@ -109,7 +103,7 @@ article mark.hit.cur{background:#e6b566;color:#1a1508;box-shadow:0 0 0 2px rgba(
 <script id="snap" type="application/json">{"generated": "2026-12-18T05:26:55", "files": {"ideas.md": "# Ideas & Experiments\n\n## Candidate experiments\n- [ ] Compare quantization formats — measurable, large signal.\n- [ ] Probe set for refusal behavior — cheap before/after guardrail.\n- [ ] A tiny local server so fetch() works and the page auto-refreshes.\n\n## New ideas\n- (add here)\n\nRelated: [[profile.md]], [[memories.md]]\n", "memories.md": "# Memories\n\n*Dated log of notable moments and decisions. Newest at the bottom.*\n\n## 2026-12-18\n- **Vault created.** First shared project repo on GitHub. Plain markdown,\n  Obsidian-compatible, owned by the user.\n- **Ground rule established.** Never modify a repository that isn't the one\n  being worked on. Existing repos are read-only unless explicitly targeted.\n- **MindView opened.** A single-file dashboard that renders the vault as a\n  graph. Zero dependencies, works offline from `file://`.\n\nSee also: [[profile.md]]\n", "profile.md": "# User Profile\n\n*A living document of context and working preferences. Updated as things come up.*\n\n- **Identity:** The user. Prefers direct, plain answers with no hedging.\n- **Working style:** Builds, iterates, and removes. Likes small, reversible steps.\n- **Communication:** Short, precise. Dislikes boilerplate and filler.\n- **Tooling:** Keeps everything local. Plain files over databases.\n- **Note:** This is example data shipped with the repository — swap in your own\n  vault to see the graph render your own knowledge.\n\nSee also: [[memories.md]], [[ideas.md]]\n", "README.md": "# Shared Mind — Index\n\nA persistent memory vault for human–AI collaboration. Plain markdown,\nObsidian-compatible, owned entirely by the human — nothing is locked inside\nthe model's context window.\n\n## Structure\n- `profile.md` — what the AI knows about the user. Updated as things come up.\n- `ideas.md` — projects, experiments, sparks. Things to explore.\n- `memories.md` — dated log of notable moments and decisions.\n- `projects/` — one folder per project, each with a `project.json` manifest.\n\n## How this works\n1. In-session memory tools store short key-value facts — quick preferences.\n   That layer is NOT a vault.\n2. This folder is the deep layer: real files, real structure, readable,\n   editable, and portable. An AI reads it at the start of every session,\n   so continuity survives across conversations.\n3. Point Obsidian at this folder and it just works. Markdown is markdown.\n4. `projects/mindview/` contains MindView, a zero-dependency single-file\n   dashboard that renders this vault as an interactive graph.\n\n## Ground rules\n- The AI only writes here what is actually true or actually stated.\n- Uncertain memories are marked `(uncertain)` rather than dressed up.\n- Everything is editable. It's the user's disk.\n", "projects/index.json": "{\n  \"projects\": [\n    { \"id\": \"example-project\", \"title\": \"Example Project\", \"status\": \"active\" },\n    { \"id\": \"mindview\", \"title\": \"MindView — a GUI for the shared mind\", \"status\": \"active\" }\n  ]\n}\n", "projects/example-project/project.json": "{\n  \"id\": \"example-project\",\n  \"title\": \"Example Project — a demonstration manifest\",\n  \"status\": \"active\",\n  \"opened\": \"2026-12-18\",\n  \"owner\": \"human-assistant collaboration\",\n  \"summary\": \"A sample project manifest so the graph has a project node to render. Replace or extend with your own projects.\",\n  \"design\": {\n    \"data_flow\": \"project.json manifests are read by the dashboard and rendered as project cards.\",\n    \"no_tracking\": \"No analytics, no CDN, no network calls except reading local files.\"\n  },\n  \"next\": [\n    \"Wire this manifest into a real workflow.\",\n    \"Add an activity timeline built from dated headings.\"\n  ],\n  \"log\": [\n    { \"date\": \"2026-12-18\", \"note\": \"Example manifest created for the demo vault.\" }\n  ]\n}\n", "projects/mindview/project.json": "{\n  \"id\": \"mindview\",\n  \"title\": \"MindView — a GUI for the shared mind\",\n  \"status\": \"active\",\n  \"opened\": \"2026-12-18\",\n  \"owner\": \"human-assistant collaboration\",\n  \"summary\": \"Single-file HTML dashboard that reads a markdown knowledge vault and renders it as an interactive 2D graph. No build step, no dependencies, works offline from file://.\",\n  \"design\": {\n    \"data_flow\": \"mindview.html reads an embedded snapshot baked in by the sync script, or fetches sibling files in live mode.\",\n    \"render\": \"Hand-rolled markdown renderer and a canvas force-graph. No external libraries.\",\n    \"no_tracking\": \"No analytics, no CDN, no network calls except reading local files.\"\n  },\n  \"next\": [\n    \"Add an activity timeline built from dated headings in memories.md.\",\n    \"Option: a tiny local server script so fetch() works and the page auto-refreshes.\"\n  ],\n  \"log\": [\n    { \"date\": \"2026-12-18\", \"note\": \"Project opened. Built mindview.html + vault_sync.py.\" },\n    { \"date\": \"2026-12-18\", \"note\": \"Repository made public. Code moved to projects/mindview/.\" },\n    { \"date\": \"2026-12-18\", \"note\": \"Fuzzy search + clear button added.\" },\n    { \"date\": \"2026-12-18\", \"note\": \"Reworked into an Obsidian-style 2D spatial graph.\" }\n  ],\n  \"repo\": {\n    \"github\": \"jrisdev/mindView\",\n    \"visibility\": \"public\",\n    \"url\": \"https://github.com/jrisdev/mindView\",\n    \"location\": \"shared-mind/projects/mindview\"\n  }\n}\n", "projects/mindview/README.md": "# MindView\n\nA zero-dependency, single-file dashboard for exploring a personal knowledge vault.\n\n## Overview\n\nMindView turns a folder of plain markdown files into an interactive 2D graph:\nnodes float in space, connected by lines where [[profile.md]], [[memories.md]],\nand [[ideas.md]] cross-reference each other. A fuzzy search bar returns\nmatching tiles in real time. Clicking a node opens its page.\n\nOne HTML file, no build step, no dependencies — works offline from `file://`\nvia an embedded snapshot, or live via `fetch()` against a local server.\n\n## Structure\n\n- `mindview.html` — the entire application (graph, markdown renderer, search)\n- `vault_sync.py` — rebuilds the embedded snapshot and serves the vault live\n\n## Status\n\nActively developed. Part of the shared-mind knowledge infrastructure.\n"}, "nodes": [{"id": "ideas.md", "label": "ideas", "kind": "doc", "x": 154.0, "y": 96.0, "deg": 4}, {"id": "memories.md", "label": "memories", "kind": "doc", "x": -243.1, "y": 160.0, "deg": 4}, {"id": "profile.md", "label": "profile", "kind": "doc", "x": 352.0, "y": 128.0, "deg": 4}, {"id": "README.md", "label": "README", "kind": "doc", "x": -154.0, "y": -96.0, "deg": 3}, {"id": "projects/index.json", "label": "index", "kind": "index", "x": 243.1, "y": -160.0, "deg": 2}, {"id": "projects/example-project/project.json", "label": "project", "kind": "project", "x": -352.0, "y": -128.0, "deg": 1}, {"id": "projects/mindview/project.json", "label": "project", "kind": "project", "x": 154.0, "y": 96.0, "deg": 2}, {"id": "projects/mindview/README.md", "label": "README", "kind": "doc", "x": -243.1, "y": 160.0, "deg": 4}], "edges": [{"source": "ideas.md", "target": "profile.md"}, {"source": "ideas.md", "target": "memories.md"}, {"source": "memories.md", "target": "profile.md"}, {"source": "profile.md", "target": "projects/mindview/README.md"}, {"source": "memories.md", "target": "projects/mindview/README.md"}, {"source": "ideas.md", "target": "projects/mindview/README.md"}, {"source": "README.md", "target": "profile.md"}, {"source": "README.md", "target": "memories.md"}, {"source": "README.md", "target": "ideas.md"}, {"source": "projects/index.json", "target": "projects/mindview/project.json"}, {"source": "projects/mindview/README.md", "target": "projects/mindview/project.json"}, {"source": "projects/example-project/project.json", "target": "projects/index.json"}]}</script>
 <script>
 const S = JSON.parse(document.getElementById('snap').textContent);
-let FILES = {}, EDGES = [], NODES = [], SRC='snap', CUR='', Q='';
+let FILES = {}, EDGES = [], NODES = [], CUR='', Q='';
 const canvas = document.getElementById('graph');
 const ctx = canvas.getContext('2d');
 let W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
@@ -413,10 +407,14 @@ document.getElementById('docfind-prev').onclick=()=>dfStep(-1);
 
 // ---------- load ----------
 async function load(){
-  if(SRC==='live'){
-    try{ const out={}; for(const k of Object.keys(S.files)){ const r=await fetch(encodeURI(k),{cache:'no-store'}); out[k]=r.ok?await r.text():(S.files[k]||''); } FILES=out; }
-    catch(e){ /* keep snapshot */ }
-  } else { FILES=S.files; }
+  // live-first: try fetching sibling files, fall back to the embedded snapshot
+  // (the fallback keeps the page working when opened directly from file://)
+  FILES={...S.files};
+  try{
+    const out={}; let got=false;
+    for(const k of Object.keys(S.files)){ const r=await fetch(encodeURI(k),{cache:'no-store'}); if(r.ok){ out[k]=await r.text(); got=true; } }
+    if(got) FILES=out;
+  }catch(e){ /* file:// or offline — snapshot already in place */ }
   buildGraph();
   // fit view
   if(NODES.length){
@@ -428,8 +426,6 @@ async function load(){
   }
   backToGraph();
 }
-document.getElementById('rl').onclick=load;
-document.getElementById('src').onchange=e=>{SRC=e.target.value;load();};
 
 // ---------- search ----------
 const qInput=document.getElementById('q');

@@ -11,7 +11,10 @@ h1 span{color:var(--acc)}
 #grow{flex:1}
 input,button,select{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 button{cursor:pointer}button:hover{border-color:var(--acc)}
-#q{width:min(320px,38vw)}
+#q-wrap{position:relative;display:inline-block;width:min(320px,38vw)}
+#q{width:100%;padding-right:28px}
+#q-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--dim);font-size:16px;cursor:pointer;padding:2px 6px;line-height:1;display:none}
+#q-clear:hover{color:var(--fg)}
 .wrap{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 53px)}
 nav{border-right:1px solid var(--line);padding:14px 10px;background:var(--bg2)}
 nav b{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.9px;margin:12px 8px 6px}
@@ -55,7 +58,7 @@ footer{color:var(--dim);font-size:12px;padding:18px 26px}
   <h1>Mind<span>View</span></h1>
   <span id="grow"></span>
   <select id="src" title="data source"><option value="snap">embedded snapshot</option><option value="live">live files</option></select>
-  <input id="q" placeholder="search everything…">
+  <span id="q-wrap"><input id="q" placeholder="search everything…"><button id="q-clear" title="clear search">×</button></span>
   <button id="rl" title="re-read the vault">reload</button>
 </header>
 <div class="wrap">
@@ -146,8 +149,12 @@ async function load(){
 }
 document.getElementById('rl').onclick=load;
 document.getElementById('src').onchange=e=>{SRC=e.target.value;load();};
-document.getElementById('q').oninput=e=>{
+const qInput=document.getElementById('q');
+const qClear=document.getElementById('q-clear');
+qClear.onclick=()=>{qInput.value='';Q='';qClear.style.display='none';document.getElementById('search-results').classList.remove('active');document.getElementById('search-results').innerHTML='';document.getElementById('view').style.display='';document.getElementById('mode').style.display='';show(CUR);qInput.focus();};
+qInput.oninput=e=>{
   Q=e.target.value.trim();
+  qClear.style.display=Q?'block':'none';
   const sr=document.getElementById('search-results');
   const view=document.getElementById('view');
   const mode=document.getElementById('mode');
